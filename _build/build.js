@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const POSTS = require('./posts.js');
 
-const SITE = 'https://www.example.com';   // ← 실제 도메인으로 바꾸세요
+const SITE = 'https://bui999jj.github.io/NonGangnam-Shirt';   // ← 도메인이 바뀌면 여기만 수정
 const BRAND = '셔츠룸 월드';
 const ROOT = path.join(__dirname, '..');
 const bySlug = Object.fromEntries(POSTS.map(p => [p.slug, p]));
