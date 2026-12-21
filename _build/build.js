@@ -32,8 +32,7 @@ const footer = (pre) => `
   <p style="margin-top:14px">상호: 셔츠룸월드 | 고객센터: 010-0000-0000 | 이메일: contact@example.com</p>
   <p>© 2026 SHIRT WORLD. All rights reserved.</p>
   <div class="warn">본 사이트는 업소 정보를 제공하는 광고·안내 플랫폼이며, 게재된 주대·영업시간은 업소 사정에 따라 변경될 수 있습니다. 19세 미만 청소년의 출입 및 이용을 금합니다. 음주운전은 범죄입니다.</div>
-</div></footer>
-<div class="mbar"><a href="tel:01000000000" class="btn-gold">☎ 전화예약</a><a href="#" style="background:#fee500;color:#3a1d1d">💬 카카오톡</a><a href="#" style="background:#2aa1da">✈ 텔레그램</a></div>`;
+</div></footer>`;
 
 const head = ({title, desc, keywords, url, pre, extra=''}) => `<!DOCTYPE html>
 <html lang="ko"><head>
