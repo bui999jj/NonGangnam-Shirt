@@ -21,14 +21,6 @@ button{font-family:inherit;cursor:pointer;border:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--goldD));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* 19 gate */
-#gate{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:20px}
-#gate .box{max-width:420px;width:100%;text-align:center;border:1px solid var(--goldD);padding:40px 28px;background:var(--bg2)}
-#gate .age{width:84px;height:84px;border-radius:50%;border:4px solid var(--red);color:var(--red);font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
-#gate h2{font-size:20px;margin-bottom:10px}
-#gate p{font-size:13px;color:var(--sub);margin-bottom:24px}
-#gate .btns{display:flex;gap:10px}
-#gate .btns button{flex:1;padding:14px;font-weight:700;font-size:15px}
 .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111}
 .btn-dark{background:#25252b;color:#bbb}
 
@@ -231,18 +223,6 @@ footer .links a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
-
-<!-- 19세 인증 -->
-<div id="gate">
-  <div class="box">
-    <div class="age">19</div>
-    <h2>청소년 이용불가 정보</h2>
-    <p>이 정보내용은 청소년 유해매체물로서 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 및 「청소년 보호법」에 따라 19세 미만의 청소년이 이용할 수 없습니다.</p>
-    <div class="btns">
-      <button class="btn-gold" onclick="enter()">19세 이상 입장</button>
-      <button class="btn-dark" onclick="location.href='https://www.google.com'">나가기</button>
-    </div>
-  </div>
 </div>
 
 <div class="topbar"><div class="wrap">
@@ -508,9 +488,6 @@ $('#tick').innerHTML=(notes.map(n=>`<span>${n}</span>`).join('')).repeat(2);
 /* count */
 let c=0;const tgt=VENUES.length;const ci=setInterval(()=>{$('#cnt').textContent=++c+'+';if(c>=tgt)clearInterval(ci)},60);
 
-/* gate */
-function enter(){sessionStorage.setItem('ok19',1);$('#gate').style.display='none'}
-if(sessionStorage.getItem('ok19'))$('#gate').style.display='none';
 document.addEventListener('keydown',e=>e.key==='Escape'&&closeM());
 
 tabs();render();
