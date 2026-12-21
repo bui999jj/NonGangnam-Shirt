@@ -145,11 +145,6 @@ section{padding:90px 0}
 .q .a{max-height:0;overflow:hidden;transition:max-height .35s;color:#bdbdbd;font-size:14px}
 .q .a p{padding:0 0 22px 30px}
 
-/* partner banner */
-.partner{background:linear-gradient(120deg,#1a1508,#0a0a0c 60%);border:1px solid var(--goldD);padding:50px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.partner h3{font-size:28px;font-weight:900}
-.partner p{color:var(--sub);margin-top:6px}
-.partner a{padding:16px 34px;font-weight:700;white-space:nowrap}
 
 /* footer */
 footer{background:#000;border-top:1px solid var(--line);padding:50px 0 100px;font-size:13px;color:#777}
@@ -205,7 +200,6 @@ footer .links a:hover{color:var(--gold)}
   .stats div{border-bottom:1px solid var(--line)}
   .compare,.steps{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
-  .partner{flex-direction:column;text-align:center;padding:30px 20px}
   section{padding:60px 0}
   .sec-hd h2{font-size:26px}
   .info{padding:12px}
@@ -239,7 +233,6 @@ footer .links a:hover{color:var(--gold)}
     <li><a href="board.html">가이드 매거진</a></li>
     <li><a href="#guide">이용안내</a></li>
     <li><a href="#faq">자주묻는질문</a></li>
-    <li><a href="#partner">제휴문의</a></li>
   </ul></nav>
   <a href="tel:01000000000" class="hd-call">☎ 예약상담</a>
   <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
@@ -268,7 +261,7 @@ footer .links a:hover{color:var(--gold)}
       <div class="kicker">VERIFIED PARTNERS</div>
       <h1>직접 확인한<br><span class="gold">제휴 업소만</span></h1>
       <p>주대 · 영업시간 · 위치 정보를 매주 업데이트합니다.<br>허위 정보 없는 깨끗한 가이드.</p>
-      <div class="cta"><a href="#partner" class="btn-gold">제휴 문의</a></div>
+      <div class="cta"><a href="#venues" class="btn-gold">업소 보러가기</a></div>
     </div>
   </div>
   <div class="dots" id="dots"></div>
@@ -284,17 +277,6 @@ footer .links a:hover{color:var(--gold)}
     <div><b>매주</b><span>정보 업데이트</span></div>
   </div>
 </div>
-
-<!-- VENUES -->
-<section id="venues"><div class="wrap">
-  <div class="sec-hd"><div class="en">VENUE LIST</div><h2>지역별 <span class="gold">업소 정보</span></h2><p>원하는 지역과 업종을 선택해 보세요</p><div class="bar"></div></div>
-  <div class="filters">
-    <div class="tabs type" id="typeTabs"></div>
-    <div class="tabs" id="areaTabs"></div>
-    <div class="search"><input id="q" placeholder="업소명 · 지역 · 키워드 검색" oninput="render()"><span>검색</span></div>
-  </div>
-  <div class="grid" id="grid"></div>
-</div></section>
 
 <!-- GUIDE -->
 <section class="guide" id="guide"><div class="wrap">
@@ -360,19 +342,22 @@ footer .links a:hover{color:var(--gold)}
 </div></section>
 <!-- POSTS:END -->
 
-<!-- PARTNER -->
-<section id="partner" style="padding-top:0"><div class="wrap">
-  <div class="partner">
-    <div><h3>업소 <span class="gold">제휴 · 입점 문의</span></h3><p>셔츠룸 · 하이퍼퍼블릭 · 퍼블릭룸 사장님, 지금 바로 등록하세요. 지역 상위 노출 상품 안내.</p></div>
-    <a href="tel:01000000000" class="btn-gold">입점 문의하기</a>
+<!-- VENUES -->
+<section id="venues"><div class="wrap">
+  <div class="sec-hd"><div class="en">VENUE LIST</div><h2>지역별 <span class="gold">업소 정보</span></h2><p>원하는 지역과 업종을 선택해 보세요</p><div class="bar"></div></div>
+  <div class="filters">
+    <div class="tabs type" id="typeTabs"></div>
+    <div class="tabs" id="areaTabs"></div>
+    <div class="search"><input id="q" placeholder="업소명 · 지역 · 키워드 검색" oninput="render()"><span>검색</span></div>
   </div>
+  <div class="grid" id="grid"></div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="row">
     <div>
       <a href="#" class="logo"><span class="en gold">SHIRT WORLD</span><span class="ko">셔츠룸 월드</span></a>
-      <div class="links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">청소년보호정책</a><a href="#partner">제휴문의</a></div>
+      <div class="links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">청소년보호정책</a></div>
       <p>상호: 셔츠룸월드 | 대표: 홍길동 | 사업자등록번호: 000-00-00000<br>고객센터: 010-0000-0000 | 이메일: contact@example.com</p>
       <p style="margin-top:10px">© 2026 SHIRT WORLD. All rights reserved.</p>
     </div>
@@ -450,7 +435,6 @@ const FAQ=[
  ['게재된 주대가 실제와 다를 수 있나요?','주대는 업소 제공 기준이며 요일·인원·이벤트에 따라 변동될 수 있습니다. 방문 전 전화로 최종 주대를 꼭 확인하세요.'],
  ['예약 없이 방문해도 되나요?','가능하지만 주말·금요일 저녁에는 대기가 발생할 수 있어 사전 예약을 권장합니다.'],
  ['카드 결제가 가능한가요?','대부분의 업소에서 카드 결제가 가능하며, 업소별 결제 수단은 예약 시 문의해 주세요.'],
- ['우리 업소도 등록할 수 있나요?','하단 제휴문의를 통해 연락 주시면 등록 절차와 노출 상품을 안내해 드립니다.'],
 ];
 $('#faqList').innerHTML=FAQ.map(([q,a])=>`<div class="q"><button>${q}</button><div class="a"><p>${a}</p></div></div>`).join('');
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
@@ -465,7 +449,7 @@ function go(i){slides[si].classList.remove('on');$('#dots').children[si].classLi
 setInterval(()=>go((si+1)%slides.length),5500);
 
 /* ticker */
-const notes=['🎉 신규 제휴 업소 입점 이벤트 진행중','📢 방문 전 주대·영업시간을 꼭 확인하세요','🚗 음주운전은 범죄입니다 — 대리운전을 이용하세요','✨ 매주 월요일 업소 정보 업데이트'];
+const notes=['🏙 부천·신촌·강서·마곡·여의도 등 10개 지역 업소 안내','📢 방문 전 주대·영업시간을 꼭 확인하세요','🚗 음주운전은 범죄입니다 — 대리운전을 이용하세요','✨ 매주 월요일 업소 정보 업데이트'];
 $('#tick').innerHTML=(notes.map(n=>`<span>${n}</span>`).join('')).repeat(2);
 
 /* count */

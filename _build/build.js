@@ -21,7 +21,6 @@ const header = (pre, on='board') => `
     <li><a href="${pre}board.html"${on==='board'?' class="on"':''}>가이드 매거진</a></li>
     <li><a href="${pre}index.html#guide">이용안내</a></li>
     <li><a href="${pre}index.html#faq">자주묻는질문</a></li>
-    <li><a href="${pre}index.html#partner">제휴문의</a></li>
   </ul></nav>
   <a href="tel:01000000000" class="hd-call">☎ 예약상담</a>
   <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="메뉴">☰</button>
