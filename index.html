@@ -235,7 +235,7 @@ footer .links a:hover{color:var(--gold)}
   <nav id="nav"><ul>
     <li><a href="#venues" onclick="setType('셔츠룸')">셔츠룸</a></li>
     <li><a href="#venues" onclick="setType('하이퍼퍼블릭')">하이퍼퍼블릭</a></li>
-    <li><a href="#venues" onclick="setArea('전체')">지역별 업소</a></li>
+    <li><a href="area.html">지역별 업소</a></li>
     <li><a href="board.html">가이드 매거진</a></li>
     <li><a href="#guide">이용안내</a></li>
     <li><a href="#faq">자주묻는질문</a></li>
@@ -251,7 +251,7 @@ footer .links a:hover{color:var(--gold)}
     <div class="wrap">
       <div class="kicker">PREMIUM NIGHT GUIDE</div>
       <h1>강남까지 갈 필요 없다<br><span class="gold">우리 동네 셔츠룸</span></h1>
-      <p>영등포 · 홍대 · 건대 · 잠실 · 수원 · 인천 · 분당까지<br>검증된 비강남 셔츠룸 업소를 한곳에서 비교하세요.</p>
+      <p>부천 · 계양 · 신촌 · 마포 공덕 · 강서 · 마곡 · 신림까지<br>검증된 비강남 셔츠룸 업소를 한곳에서 비교하세요.</p>
       <div class="cta"><a href="#venues" class="btn-gold">업소 둘러보기</a><a href="#guide" class="btn-line">이용안내</a></div>
     </div>
   </div>
@@ -279,7 +279,7 @@ footer .links a:hover{color:var(--gold)}
 <div class="wrap">
   <div class="stats">
     <div><b id="cnt">0</b><span>등록 업소</span></div>
-    <div><b>11</b><span>서비스 지역</span></div>
+    <div><b>10</b><span>서비스 지역</span></div>
     <div><b>24H</b><span>예약 상담</span></div>
     <div><b>매주</b><span>정보 업데이트</span></div>
   </div>
@@ -397,28 +397,11 @@ footer .links a:hover{color:var(--gold)}
 <div id="modal" onclick="if(event.target===this)closeM()"><div class="mbox" id="mbox"></div></div>
 
 <script>
-/* ===========================================================
-   업소 데이터 — 여기만 수정하면 목록이 바뀝니다.
-   type: '셔츠룸' | '하이퍼퍼블릭'
-   img : 실제 사진 경로 'img/xxx.jpg' 로 넣으면 사진이 표시됩니다.
-   아래 업소명·번호는 모두 샘플(가상)입니다.
-   =========================================================== */
-const VENUES = [
- {name:'영등포 블랙셔츠', type:'셔츠룸', area:'영등포', addr:'서울 영등포구 영등포동 일대', price:'1인 15만원~', hours:'PM 7:00 ~ AM 6:00', rooms:'룸 18개', tel:'010-0000-0001', tags:['초이스무제한','단체환영','주차가능'], hot:true, color:'#5a4410', desc:'영등포역 도보 5분. 넓은 룸과 빠른 초이스로 회식 손님이 많이 찾는 대형 셔츠룸입니다.'},
- {name:'홍대 화이트셔츠', type:'셔츠룸', area:'홍대·신촌', addr:'서울 마포구 서교동 일대', price:'1인 14만원~', hours:'PM 8:00 ~ AM 7:00', rooms:'룸 12개', tel:'010-0000-0002', tags:['20대인기','이벤트데이'], new:true, color:'#3b1f4f', desc:'젊은 분위기와 다양한 이벤트가 매력인 홍대 대표 셔츠룸.'},
- {name:'건대 셔츠클럽', type:'셔츠룸', area:'건대·성수', addr:'서울 광진구 화양동 일대', price:'1인 15만원~', hours:'PM 7:00 ~ AM 6:00', rooms:'룸 15개', tel:'010-0000-0003', tags:['초이스무제한','생일파티'], color:'#1c3d5a', desc:'건대입구역 인근, 신규 인테리어로 리뉴얼 오픈.'},
- {name:'잠실 루체 퍼블릭', type:'하이퍼퍼블릭', area:'잠실·송파', addr:'서울 송파구 방이동 일대', price:'세트 25만원~', hours:'PM 7:00 ~ AM 5:00', rooms:'룸 10개', tel:'010-0000-0004', tags:['정찰제','접대추천','발렛'], hot:true, color:'#4a0f2c', desc:'방이동 먹자골목 인근. 정찰제 주대로 추가비용 걱정 없는 하이퍼퍼블릭.'},
- {name:'마곡 오닉스', type:'하이퍼퍼블릭', area:'강서·마곡', addr:'서울 강서구 마곡동 일대', price:'세트 23만원~', hours:'PM 6:30 ~ AM 4:00', rooms:'룸 9개', tel:'010-0000-0005', tags:['신축','직장인추천'], new:true, color:'#14332b', desc:'마곡 업무지구 직장인들의 퇴근 후 모임 장소로 인기.'},
- {name:'수원 인계 셔츠하우스', type:'셔츠룸', area:'수원', addr:'경기 수원시 팔달구 인계동 일대', price:'1인 13만원~', hours:'PM 7:00 ~ AM 6:00', rooms:'룸 20개', tel:'010-0000-0006', tags:['대형룸','단체환영','주차가능'], hot:true, color:'#5a2a10', desc:'인계동 최대 규모. 30인 이상 단체 수용 가능한 대형 룸 보유.'},
- {name:'인천 구월 로얄퍼블릭', type:'하이퍼퍼블릭', area:'인천', addr:'인천 남동구 구월동 일대', price:'세트 22만원~', hours:'PM 7:00 ~ AM 5:00', rooms:'룸 11개', tel:'010-0000-0007', tags:['정찰제','첫방문추천'], color:'#2b2b55', desc:'구월동 로데오 인근. 친절한 상담과 투명한 주대 시스템.'},
- {name:'분당 서현 셔츠라운지', type:'셔츠룸', area:'분당·판교', addr:'경기 성남시 분당구 서현동 일대', price:'1인 15만원~', hours:'PM 7:00 ~ AM 5:00', rooms:'룸 14개', tel:'010-0000-0008', tags:['판교직장인','접대추천'], color:'#3d3d3d', desc:'서현역 도보 3분. 판교·분당 직장인 접대 모임 1순위.'},
- {name:'부천 상동 하이퍼', type:'하이퍼퍼블릭', area:'부천', addr:'경기 부천시 원미구 상동 일대', price:'세트 21만원~', hours:'PM 7:00 ~ AM 5:00', rooms:'룸 8개', tel:'010-0000-0009', tags:['가성비','정찰제'], new:true, color:'#10405a', desc:'합리적인 세트 주대로 부담 없이 즐기는 상동 하이퍼퍼블릭.'},
- {name:'일산 라페 셔츠', type:'셔츠룸', area:'일산', addr:'경기 고양시 일산동구 장항동 일대', price:'1인 14만원~', hours:'PM 7:00 ~ AM 6:00', rooms:'룸 13개', tel:'010-0000-0010', tags:['초이스무제한','주차가능'], color:'#4f3b10', desc:'라페스타 인근, 일산 지역 꾸준한 인기 셔츠룸.'},
- {name:'신림 레드셔츠', type:'셔츠룸', area:'신림·관악', addr:'서울 관악구 신림동 일대', price:'1인 13만원~', hours:'PM 8:00 ~ AM 7:00', rooms:'룸 10개', tel:'010-0000-0011', tags:['가성비','20대인기'], color:'#5a1010', desc:'신림역 인근, 가성비 좋은 셔츠룸으로 입소문.'},
- {name:'영등포 클라우드 퍼블릭', type:'하이퍼퍼블릭', area:'영등포', addr:'서울 영등포구 당산동 일대', price:'세트 24만원~', hours:'PM 7:00 ~ AM 5:00', rooms:'룸 9개', tel:'010-0000-0012', tags:['프라이빗','접대추천'], color:'#1f2f4f', desc:'당산·영등포 프라이빗 하이퍼퍼블릭. 조용한 비즈니스 모임에 적합.'},
-];
+/* VENUES:START — 자동 생성 영역입니다. _build/venues.js 를 수정하고 build 하세요. */
+const VENUES = [{"slug":"bucheon-reina","name":"부천 레이나 셔츠룸","type":"셔츠룸","area":"부천","addr":"경기 부천시 상동 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["부천셔츠룸","레이나","예약가능"],"hot":true,"color":"#10405a","desc":"‘여왕’이라는 이름처럼, 부천에서 대접받는 밤"},{"slug":"bucheon-messe","name":"부천 메세 셔츠룸","type":"셔츠룸","area":"부천","addr":"경기 부천시 상동 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["부천셔츠룸","메세","예약가능"],"color":"#10405a","desc":"모임이 모이는 곳, 부천 회식 2차의 정답"},{"slug":"gyeyang-bunny","name":"인천 계양 버니 셔츠룸","type":"셔츠룸","area":"인천 계양","addr":"인천 계양구 계산동 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["인천 계양셔츠룸","버니","예약가능"],"new":true,"color":"#2b2b55","desc":"밝고 경쾌한 에너지, 계양의 상큼한 셔츠룸"},{"slug":"sinchon-castle","name":"신촌 캐슬 셔츠룸","type":"셔츠룸","area":"신촌","addr":"서울 서대문구 신촌역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["신촌셔츠룸","캐슬","예약가능"],"hot":true,"color":"#3b1f4f","desc":"신촌 한복판, 우리만의 성(城)"},{"slug":"sinchon-ace","name":"신촌 에이스 셔츠룸","type":"셔츠룸","area":"신촌","addr":"서울 서대문구 신촌역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["신촌셔츠룸","에이스","예약가능"],"color":"#3b1f4f","desc":"신촌에서 고른다면, 결국 에이스"},{"slug":"gongdeok-trump","name":"마포 공덕 트럼프 셔츠룸","type":"셔츠룸","area":"마포 공덕","addr":"서울 마포구 공덕역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["마포 공덕셔츠룸","트럼프","예약가능"],"color":"#4f3b10","desc":"회식의 마지막 한 수, 공덕의 트럼프 카드"},{"slug":"gangseo-easyhub","name":"강서 이지허브 셔츠룸","type":"셔츠룸","area":"강서","addr":"서울 강서구 화곡 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["강서셔츠룸","이지허브","예약가능"],"color":"#14332b","desc":"쉽고 편하게, 강서 모임의 허브"},{"slug":"gangseo-luna","name":"강서 루나 셔츠룸","type":"셔츠룸","area":"강서","addr":"서울 강서구 화곡 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["강서셔츠룸","루나","예약가능"],"new":true,"color":"#14332b","desc":"달빛 아래 강서의 밤, 루나"},{"slug":"gangseo-ilbunji","name":"강서 일번지 셔츠룸","type":"셔츠룸","area":"강서","addr":"서울 강서구 화곡 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["강서셔츠룸","일번지","예약가능"],"color":"#14332b","desc":"강서 셔츠룸의 1번지"},{"slug":"magok-goldentower","name":"마곡 골든타워 셔츠룸","type":"셔츠룸","area":"마곡","addr":"서울 강서구 마곡동 마곡역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["마곡셔츠룸","골든타워","예약가능"],"hot":true,"color":"#1c3d5a","desc":"마곡 업무지구에 우뚝 선 골든타워"},{"slug":"sillim-jullumgi","name":"신림 줄넘기 셔츠룸","type":"셔츠룸","area":"신림","addr":"서울 관악구 신림역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["신림셔츠룸","줄넘기","예약가능"],"color":"#5a1010","desc":"한 번 오면 리듬을 타는 곳, 신림 줄넘기"},{"slug":"yeouido-signiel","name":"여의도 시그니엘 셔츠룸","type":"셔츠룸","area":"여의도","addr":"서울 영등포구 여의도동 여의도역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["여의도셔츠룸","시그니엘","예약가능"],"hot":true,"color":"#3d3d3d","desc":"여의도 비즈니스에 어울리는 시그니처 공간"},{"slug":"guro-lady","name":"구로 레이디 셔츠룸","type":"셔츠룸","area":"구로","addr":"서울 구로구 구로디지털단지역 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["구로셔츠룸","레이디","예약가능"],"color":"#5a2a10","desc":"G밸리 퇴근길, 우아하게 마무리하는 밤"},{"slug":"ilsan-pandora","name":"일산 판도라 셔츠룸","type":"셔츠룸","area":"일산","addr":"경기 고양시 라페스타 인근 (상세 위치 전화 문의)","price":"전화 문의","hours":"전화 문의","tel":"010-0000-0000","tags":["일산셔츠룸","판도라","예약가능"],"new":true,"color":"#4a0f2c","desc":"열어보기 전엔 모르는 즐거움, 일산 판도라"}];
+const AREAS = ["전체","부천","인천 계양","신촌","마포 공덕","강서","마곡","신림","여의도","구로","일산"];
+/* VENUES:END */
 
-const AREAS = ['전체','영등포','홍대·신촌','건대·성수','잠실·송파','강서·마곡','신림·관악','수원','인천','분당·판교','부천','일산'];
 const TYPES = ['전체','셔츠룸','하이퍼퍼블릭'];
 let curArea='전체', curType='전체';
 
@@ -439,11 +422,11 @@ function render(){
   const list=VENUES.filter(v=>(curArea==='전체'||v.area===curArea)&&(curType==='전체'||v.type===curType)
     &&(!q||[v.name,v.area,v.addr,v.type,...v.tags].join(' ').includes(q)));
   $('#grid').innerHTML=list.length?list.map(v=>`
-   <div class="card" onclick="openM(${VENUES.indexOf(v)})">
+   <div class="card" onclick="location.href='venue/${v.slug}.html'">
      ${thumb(v)}
      <div class="info">
        <h3>${v.name}</h3><div class="loc">📍 ${v.addr}</div>
-       <ul><li><em>주대</em><b>${v.price}</b></li><li><em>영업</em><span>${v.hours}</span></li><li><em>규모</em><span>${v.rooms}</span></li></ul>
+       <ul><li><em>주대</em><b>${v.price}</b></li><li><em>영업</em><span>${v.hours}</span></li><li><em>지역</em><span>${v.area}</span></li></ul>
        <div class="tags">${v.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
        <a class="call" href="tel:${v.tel.replace(/-/g,'')}" onclick="event.stopPropagation()">☎ ${v.tel}</a>
      </div></div>`).join(''):'<div class="empty">해당 조건의 업소가 아직 없습니다. 곧 업데이트됩니다.</div>';

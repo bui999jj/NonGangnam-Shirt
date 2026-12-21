@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const POSTS = require('./posts.js');
+const { REGIONS, VENUES } = require('./venues.js');
 
 const SITE = 'https://bui999jj.github.io/NonGangnam-Shirt';   // ← 도메인이 바뀌면 여기만 수정
 const BRAND = '셔츠룸 월드';
@@ -10,13 +11,14 @@ const bySlug = Object.fromEntries(POSTS.map(p => [p.slug, p]));
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const strip = s => s.replace(/<[^>]+>/g,'');
 
-const header = (pre) => `
+const header = (pre, on='board') => `
 <div class="topbar"><div class="wrap"><span>강남 밖 프리미엄 셔츠룸 · 하이퍼퍼블릭 <b>통합 가이드</b></span><span class="r">24시간 예약 상담 <b>010-0000-0000</b></span></div></div>
 <header><div class="wrap">
   <a href="${pre}index.html" class="logo"><span class="en gold">SHIRT WORLD</span><span class="ko">셔츠룸 월드</span></a>
   <nav id="nav"><ul>
     <li><a href="${pre}index.html#venues">업소 정보</a></li>
-    <li><a href="${pre}board.html" class="on">가이드 매거진</a></li>
+    <li><a href="${pre}area.html"${on==='area'?' class="on"':''}>지역별 업소</a></li>
+    <li><a href="${pre}board.html"${on==='board'?' class="on"':''}>가이드 매거진</a></li>
     <li><a href="${pre}index.html#guide">이용안내</a></li>
     <li><a href="${pre}index.html#faq">자주묻는질문</a></li>
     <li><a href="${pre}index.html#partner">제휴문의</a></li>
@@ -175,11 +177,14 @@ else index = index.replace('<!-- PARTNER -->', latest + '\n\n<!-- PARTNER -->');
 if (!index.includes('<li><a href="board.html">')) index = index.replace('<li><a href="#guide">이용안내</a></li>', '<li><a href="board.html">가이드 매거진</a></li>\n    <li><a href="#guide">이용안내</a></li>');
 fs.writeFileSync(idxPath, index);
 
+require('./build-areas.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, esc });
+
 /* ---------- sitemap / robots ---------- */
-const urls = ['/', '/board.html', ...POSTS.map(p => `/posts/${p.slug}.html`)];
+const urls = ['/', '/board.html', '/area.html', ...POSTS.map(p => `/posts/${p.slug}.html`),
+  ...REGIONS.map(r => `/area/${r.slug}.html`), ...VENUES.map(v => `/venue/${v.slug}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${POSTS[0].date}</lastmod></url>`).join('\n')}
+${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('\n')}
 </urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
