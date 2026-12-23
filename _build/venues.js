@@ -102,7 +102,7 @@ const VENUES = [
  { slug:'sinchon-castle', img:'img/신촌캐슬셔츠룸.jpg', imgPos:'58% 0%', region:'sinchon', name:'신촌 캐슬 셔츠룸', short:'캐슬', hot:true,
    catch:'신촌 한복판, 우리만의 성(城)',
    intro:'캐슬은 북적이는 신촌 한복판에서 ‘우리만의 공간’을 누릴 수 있는 셔츠룸입니다. 대학가 특유의 에너지와 프라이빗한 룸이 어우러져, 활기와 편안함을 동시에 원하는 분께 잘 맞습니다.' },
- { slug:'sinchon-ace', hyper:true, region:'sinchon', name:'신촌 에이스 셔츠룸', short:'에이스',
+ { slug:'sinchon-ace', hyper:true, img:'img/신촌에이스셔츠룸.jpg', imgPos:'45% 55%', region:'sinchon', name:'신촌 에이스 셔츠룸', short:'에이스',
    catch:'신촌에서 고른다면, 결국 에이스',
    intro:'에이스는 이름 그대로 신촌에서 ‘믿고 고르는 카드’가 되고자 하는 셔츠룸입니다. 텐션 높은 셔츠룸 분위기를 제대로 즐기고 싶은 20~30대 모임에 추천합니다.' },
  { slug:'gongdeok-trump', region:'mapo-gongdeok', name:'마포 공덕 트럼프 셔츠룸', short:'트럼프',
