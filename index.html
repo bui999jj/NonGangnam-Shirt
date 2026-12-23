@@ -117,6 +117,13 @@ section{padding:90px 0}
 .tags span{font-size:11px;color:#bbb;background:#222228;padding:2px 8px}
 .card .call{margin-top:auto;display:block;text-align:center;padding:11px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:14px;transition:.2s}
 .card .call:hover{background:var(--gold);color:#111}
+/* 업소 카드 컴팩트 */
+#grid .thumb{aspect-ratio:16/10}
+#grid .thumb .mono{font-size:22px}
+#grid .info{padding:12px 14px 14px}
+#grid .info h3{font-size:16px;margin-bottom:10px}
+#grid .tags{margin-bottom:10px}
+#grid .call{padding:8px;font-size:13px}
 .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:60px 0}
 
 /* guide */
@@ -203,6 +210,12 @@ footer .links a:hover{color:var(--gold)}
   .tabs.type button{padding:10px 18px;font-size:14px}
   .tabs button{padding:8px 12px;font-size:13px}
   .info h3{font-size:15px}
+  #grid{gap:10px}
+  #grid .thumb .mono{font-size:15px}
+  #grid .area-tag{display:none}
+  #grid .info{padding:10px}
+  #grid .info h3{font-size:14px;margin-bottom:8px}
+  #grid .call{padding:7px 4px;font-size:12px}
   .tags{display:none}
   .float{display:none}
   .mbody .grid2{grid-template-columns:1fr}
@@ -396,8 +409,7 @@ function render(){
    <div class="card" onclick="location.href='venue/${v.slug}.html'">
      ${thumb(v)}
      <div class="info">
-       <h3>${v.name}</h3><div class="loc">📍 ${v.addr}</div>
-       <ul><li><em>주대</em><b>${v.price}</b></li><li><em>영업</em><span>${v.hours}</span></li><li><em>지역</em><span>${v.area}</span></li></ul>
+       <h3>${v.name}</h3>
        <div class="tags">${v.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
        <a class="call" href="tel:${v.tel.replace(/-/g,'')}" onclick="event.stopPropagation()">☎ ${v.tel}</a>
      </div></div>`).join(''):'<div class="empty">해당 조건의 업소가 아직 없습니다. 곧 업데이트됩니다.</div>';
