@@ -99,7 +99,7 @@ const VENUES = [
  { slug:'gyeyang-bunny', hyper:true, region:'incheon-gyeyang', name:'인천 계양 버니 셔츠룸', short:'버니', new:true,
    catch:'밝고 경쾌한 에너지, 계양의 상큼한 셔츠룸',
    intro:'버니는 이름처럼 밝고 경쾌한 분위기가 매력인 인천 계양의 셔츠룸입니다. 부천·김포와 가까운 위치 덕분에 인천 북부와 경기 서부 손님 모두가 편하게 찾을 수 있습니다.' },
- { slug:'sinchon-castle', region:'sinchon', name:'신촌 캐슬 셔츠룸', short:'캐슬', hot:true,
+ { slug:'sinchon-castle', img:'img/신촌캐슬셔츠룸.jpg', imgPos:'58% 0%', region:'sinchon', name:'신촌 캐슬 셔츠룸', short:'캐슬', hot:true,
    catch:'신촌 한복판, 우리만의 성(城)',
    intro:'캐슬은 북적이는 신촌 한복판에서 ‘우리만의 공간’을 누릴 수 있는 셔츠룸입니다. 대학가 특유의 에너지와 프라이빗한 룸이 어우러져, 활기와 편안함을 동시에 원하는 분께 잘 맞습니다.' },
  { slug:'sinchon-ace', hyper:true, region:'sinchon', name:'신촌 에이스 셔츠룸', short:'에이스',
