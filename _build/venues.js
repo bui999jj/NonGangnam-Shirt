@@ -105,7 +105,7 @@ const VENUES = [
  { slug:'sinchon-ace', hyper:true, img:'img/신촌에이스셔츠룸.jpg', imgPos:'45% 55%', region:'sinchon', name:'신촌 에이스 셔츠룸', short:'에이스',
    catch:'신촌에서 고른다면, 결국 에이스',
    intro:'에이스는 이름 그대로 신촌에서 ‘믿고 고르는 카드’가 되고자 하는 셔츠룸입니다. 텐션 높은 셔츠룸 분위기를 제대로 즐기고 싶은 20~30대 모임에 추천합니다.' },
- { slug:'gongdeok-trump', region:'mapo-gongdeok', name:'마포 공덕 트럼프 셔츠룸', short:'트럼프',
+ { slug:'gongdeok-trump', img:'img/마포공덕트럼프셔츠룸.jpg', imgPos:'50% 38%', region:'mapo-gongdeok', name:'마포 공덕 트럼프 셔츠룸', short:'트럼프',
    catch:'회식의 마지막 한 수, 공덕의 트럼프 카드',
    intro:'트럼프는 ‘으뜸패’라는 뜻처럼 공덕 직장인 회식의 마지막을 확실하게 책임지는 셔츠룸입니다. 4개 노선이 만나는 공덕역 상권에 있어 여의도·광화문·홍대 어디서든 모이기 편합니다.' },
  { slug:'gangseo-easyhub', region:'gangseo', name:'강서 이지허브 셔츠룸', short:'이지허브', img:'img/강서이지허브셔츠룸.jpg', imgPos:'center 80%',
