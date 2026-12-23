@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const C = require('./region-content.js');
 
-const KAKAO = 'https://open.kakao.com/o/sauu3J2i';
+const KAKAO = 'https://open.kakao.com/o/s99iMK2i';
 const strip = s => s.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 module.exports = function (ctx) {

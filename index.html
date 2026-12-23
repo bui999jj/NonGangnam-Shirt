@@ -237,7 +237,7 @@ footer .links a:hover{color:var(--gold)}
     <li><a href="#guide">이용안내</a></li>
     <li><a href="#faq">자주묻는질문</a></li>
   </ul></nav>
-  <div class="hd-btns"><a href="tel:01021516813" class="hd-call">☎ 전화문의</a><a href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" class="hd-call hd-kakao">💬 카톡문의</a></div>
+  <div class="hd-btns"><a href="tel:01021516813" class="hd-call">☎ 전화문의</a><a href="https://open.kakao.com/o/s99iMK2i" target="_blank" rel="noopener" class="hd-call hd-kakao">💬 카톡문의</a></div>
   <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
 </div></header>
 
@@ -398,7 +398,7 @@ function render(){
      <div class="info">
        <h3>${v.name}</h3>
        <div class="tags">${v.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
-       <div class="cbtns"><a class="call" href="tel:${v.tel.replace(/-/g,'')}" onclick="event.stopPropagation()">☎ 전화문의</a><a class="call kk-c" href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 카톡문의</a></div>
+       <div class="cbtns"><a class="call" href="tel:${v.tel.replace(/-/g,'')}" onclick="event.stopPropagation()">☎ 전화문의</a><a class="call kk-c" href="https://open.kakao.com/o/s99iMK2i" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 카톡문의</a></div>
      </div></div>`).join(''):'<div class="empty">해당 조건의 업소가 아직 없습니다. 곧 업데이트됩니다.</div>';
 }
 function openM(i){
@@ -409,7 +409,7 @@ function openM(i){
    <div><em>규모</em><span>${v.rooms}</span></div><div><em>위치</em><span>${v.addr}</span></div></div>
    <p class="desc">${v.desc}</p>
    <div class="tags">${v.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
-   <div class="acts"><a class="btn-gold" href="tel:${v.tel.replace(/-/g,'')}">☎ 전화문의</a><a href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" style="background:var(--kakao);color:#3a1d1d">💬 카톡 문의</a></div></div>`;
+   <div class="acts"><a class="btn-gold" href="tel:${v.tel.replace(/-/g,'')}">☎ 전화문의</a><a href="https://open.kakao.com/o/s99iMK2i" target="_blank" rel="noopener" style="background:var(--kakao);color:#3a1d1d">💬 카톡 문의</a></div></div>`;
   $('#modal').classList.add('on');
 }
 function closeM(){$('#modal').classList.remove('on')}

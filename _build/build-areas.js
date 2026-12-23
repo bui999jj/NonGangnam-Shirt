@@ -18,7 +18,7 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
     <tr><th>주대</th><td class="g">${v.price}</td></tr>
     <tr><th>영업시간</th><td>${v.hours}</td></tr>
     <tr><th>예약</th><td><a href="${telHref(v.tel)}">${v.tel}</a></td></tr></table>`;
-  const btns = (v, pre) => `<div class="vbtns"><a class="btn-gold" href="${telHref(v.tel)}">☎ 전화문의</a><a class="kk" href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener">💬 카톡 문의</a>${pre!==null?`<a class="ln" href="${pre}venue/${v.slug}.html">상세 보기 →</a>`:''}</div>`;
+  const btns = (v, pre) => `<div class="vbtns"><a class="btn-gold" href="${telHref(v.tel)}">☎ 전화문의</a><a class="kk" href="https://open.kakao.com/o/s99iMK2i" target="_blank" rel="noopener">💬 카톡 문의</a>${pre!==null?`<a class="ln" href="${pre}venue/${v.slug}.html">상세 보기 →</a>`:''}</div>`;
 
   for (const d of ['area', 'venue']) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
 
@@ -76,7 +76,7 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
   </div>
   <aside class="vside">
     <div class="sbox"><b>${v.name}</b><span>${v.area} · ${v.typeLabel}</span>
-      <a class="btn-gold" href="${telHref(v.tel)}">☎ 전화문의</a><a class="kk" href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener">💬 카카오톡 문의</a>
+      <a class="btn-gold" href="${telHref(v.tel)}">☎ 전화문의</a><a class="kk" href="https://open.kakao.com/o/s99iMK2i" target="_blank" rel="noopener">💬 카카오톡 문의</a>
       <small>“셔츠룸 월드 보고 연락드려요” 라고 말씀해 주세요</small></div>
     ${sibs.length?`<div class="sbox"><b>${r.name}의 다른 업소</b>${sibs.map(x=>`<a class="sl" href="${x.slug}.html">${x.name} →</a>`).join('')}</div>`:''}
     <div class="sbox"><b>방문 전 읽어보세요</b>
