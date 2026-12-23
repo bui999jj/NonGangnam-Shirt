@@ -229,7 +229,8 @@ footer{background:#000;border-top:1px solid var(--line);padding:50px 0 50px;font
 .cta-2{display:flex;gap:8px}
 .cta-2 a{padding:14px 22px;font-weight:700;white-space:nowrap}
 .alinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.alinks a{text-align:center;padding:10px 6px;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:14px}
+.alinks img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}.alinks span{display:block;padding:10px 6px}
+.alinks a{text-align:center;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:14px}
 .alinks a:hover{background:var(--gold);color:#111}
 @media(max-width:820px){
   .guide-body .vrow{grid-template-columns:1fr}
@@ -239,3 +240,6 @@ footer{background:#000;border-top:1px solid var(--line);padding:50px 0 50px;font
 .vphoto img{display:block;width:100%;max-height:640px;object-fit:contain}
 .vphoto figcaption{font-size:13px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line)}
 .gart{margin:34px 0 0;border:1px solid var(--goldD);border-radius:14px;overflow:hidden}
+.rphoto img{aspect-ratio:16/10}
+.rphoto figcaption{font-size:12.5px;color:var(--sub);padding:8px 14px;border-top:1px solid var(--line)}
+.pnote{grid-column:1/-1;font-size:13px;color:var(--sub)}

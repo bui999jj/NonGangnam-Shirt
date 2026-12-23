@@ -10,7 +10,7 @@ const KAKAO = 'https://open.kakao.com/o/s99iMK2i';
 const strip = s => s.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 module.exports = function (ctx) {
-  const { ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn } = ctx;
+  const { ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn, rphoto, rimg } = ctx;
   fs.mkdirSync(path.join(ROOT, 'roomsalon'), { recursive: true });
   const report = [];
 
@@ -27,12 +27,13 @@ module.exports = function (ctx) {
   const cta = (n) => `<div class="cta-box"><div><b>${n} 예약·상담은 지금 바로</b><p>인원·시간·예산만 말씀하시면 맞는 룸으로 안내해 드립니다.</p></div><div class="cta-2"><a class="btn-gold" href="tel:01021516813">☎ 전화문의</a><a class="kk" href="${KAKAO}" target="_blank" rel="noopener">💬 카톡문의</a></div></div>`;
 
   function page({ r, kind, pre, url, title, desc, keywords, h1, cat, lead, sections, faq, crumbName, otherLink }) {
-    const list = vIn(r);
+    const list = vIn(r), kn = kind === 'shirt' ? '셔츠룸' : '룸싸롱', og = encodeURI(`${SITE}/${rphoto(r, kn)}`);
     let i = 0; const toc = [];
     const body = sections.map(([h, html]) => { const id = 's' + (++i); toc.push([id, h]); return `<h2 id="${id}">${h}</h2>\n${html}`; }).join('\n');
     const html = head({ title, desc, keywords, url, pre,
-      extra: ld(crumbLd([['홈', SITE + '/'], ['지역별 업소', SITE + '/area.html'], [crumbName, url]]))
-        + ld({ '@context':'https://schema.org', '@type':'Article', headline:h1.replace(/<[^>]+>/g,''), description:desc, author:{'@type':'Organization',name:BRAND}, publisher:{'@type':'Organization',name:BRAND}, mainEntityOfPage:url, keywords })
+      extra: `<meta property="og:image" content="${og}"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="625">`
+        + ld(crumbLd([['홈', SITE + '/'], ['지역별 업소', SITE + '/area.html'], [crumbName, url]]))
+        + ld({ '@context':'https://schema.org', '@type':'Article', image:og, headline:h1.replace(/<[^>]+>/g,''), description:desc, author:{'@type':'Organization',name:BRAND}, publisher:{'@type':'Organization',name:BRAND}, mainEntityOfPage:url, keywords })
         + ld({ '@context':'https://schema.org', '@type':'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) })
         + ld({ '@context':'https://schema.org', '@type':'ItemList', name:crumbName, itemListElement: list.map((v, k) => ({ '@type':'ListItem', position:k+1, name:v.name, url:`${SITE}/venue/${v.slug}.html` })) }) })
     + header(pre, 'area') + `
@@ -45,6 +46,7 @@ module.exports = function (ctx) {
   <div class="chips">${list.map(v => `<a href="#${v.slug}">${v.short}</a>`).join('')}<a href="${otherLink[0]}" class="alt">${otherLink[1]} →</a></div>
 </div></div>
 <div class="wrap narrow">
+  <figure class="gart rphoto">${rimg(r, kn, pre, false)}<figcaption>${crumbName} 분위기 참고용 이미지 사진 · 실제 업소의 룸과 다를 수 있습니다</figcaption></figure>
   <p class="lead">${lead}</p>
   <div class="content guide-body">${body}</div>
   ${cta(r.name)}

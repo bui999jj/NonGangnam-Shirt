@@ -20,6 +20,10 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
     <tr><th>예약</th><td><a href="${telHref(v.tel)}">${v.tel}</a></td></tr></table>`;
   const btns = (v, pre) => `<div class="vbtns"><a class="btn-gold" href="${telHref(v.tel)}">☎ 전화문의</a><a class="kk" href="https://open.kakao.com/o/s99iMK2i" target="_blank" rel="noopener">💬 카톡 문의</a>${pre!==null?`<a class="ln" href="${pre}venue/${v.slug}.html">상세 보기 →</a>`:''}</div>`;
 
+  /* 지역 분위기 사진: img/region/<지역><셔츠룸|룸싸롱>.jpg (region-photos.py 로 생성) */
+  const rphoto = (r, kind) => `img/region/${r.name.replace(/\s/g,'')}${kind}.jpg`;
+  const rimg = (r, kind, pre, lazy=true) => `<img src="${pre}${rphoto(r, kind)}" alt="${r.name} ${kind} 분위기 이미지 사진" width="1000" height="625"${lazy?' loading="lazy"':''}>`;
+
   for (const d of ['area', 'venue']) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
 
   /* ---------- 지역 목록 ---------- */
@@ -35,12 +39,13 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
     <div class="atop"><b>${r.name}</b><span>${vIn(r).length}곳</span></div>
     <p>${r.headline}</p>
     <ul>${vIn(r).map(v=>`<li>${v.short}</li>`).join('')}</ul>
-    <div class="alinks"><a href="area/${r.slug}.html">${r.name} 셔츠룸 →</a><a href="roomsalon/${r.slug}.html">${r.name} 룸싸롱 →</a></div></div>`).join('')}
+    <div class="alinks"><a href="area/${r.slug}.html">${rimg(r,'셔츠룸','')}<span>${r.name} 셔츠룸 →</span></a><a href="roomsalon/${r.slug}.html">${rimg(r,'룸싸롱','')}<span>${r.name} 룸싸롱 →</span></a></div></div>`).join('')}
+  <p class="pnote">※ 이 페이지의 사진은 분위기 참고용 이미지 사진이며, 실제 업소의 룸과 다를 수 있습니다.</p>
 </div>` + footer('');
   fs.writeFileSync(path.join(ROOT, 'area.html'), areaIndex);
 
   /* ---------- 지역 상세: <지역> 셔츠룸 / <지역> 룸싸롱 가이드 ---------- */
-  const report = require('./build-guides.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn });
+  const report = require('./build-guides.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn, rphoto, rimg });
   console.log('지역 가이드 글자수(본문):\n  ' + report.join('\n  '));
 
   /* ---------- 업소 상세 ---------- */
