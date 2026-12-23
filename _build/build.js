@@ -12,7 +12,7 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&l
 const strip = s => s.replace(/<[^>]+>/g,'');
 
 const header = (pre, on='board') => `
-<div class="topbar"><div class="wrap"><span>강남 밖 프리미엄 셔츠룸 · 하이퍼퍼블릭 <b>통합 가이드</b></span><span class="r">24시간 예약 상담 <b>010-0000-0000</b></span></div></div>
+<div class="topbar"><div class="wrap"><span>강남 밖 프리미엄 셔츠룸 · 하이퍼퍼블릭 <b>통합 가이드</b></span><span class="r">24시간 예약 상담 <b>010-2151-6813</b></span></div></div>
 <header><div class="wrap">
   <a href="${pre}index.html" class="logo"><span class="en gold">SHIRT WORLD</span><span class="ko">셔츠룸 월드</span></a>
   <nav id="nav"><ul>
@@ -22,14 +22,14 @@ const header = (pre, on='board') => `
     <li><a href="${pre}index.html#guide">이용안내</a></li>
     <li><a href="${pre}index.html#faq">자주묻는질문</a></li>
   </ul></nav>
-  <a href="tel:01000000000" class="hd-call">☎ 예약상담</a>
+  <a href="tel:01021516813" class="hd-call">☎ 전화문의</a>
   <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="메뉴">☰</button>
 </div></header>`;
 
 const footer = (pre) => `
 <footer><div class="wrap">
   <a href="${pre}index.html" class="logo"><span class="en gold">SHIRT WORLD</span><span class="ko">셔츠룸 월드</span></a>
-  <p style="margin-top:14px">상호: 셔츠룸월드 | 고객센터: 010-0000-0000 | 이메일: contact@example.com</p>
+  <p style="margin-top:14px">상호: 셔츠룸월드 | 고객센터: 010-2151-6813 | 이메일: contact@example.com</p>
   <p>© 2026 SHIRT WORLD. All rights reserved.</p>
   <div class="warn">본 사이트는 업소 정보를 제공하는 광고·안내 플랫폼이며, 게재된 주대·영업시간은 업소 사정에 따라 변경될 수 있습니다. 19세 미만 청소년의 출입 및 이용을 금합니다. 음주운전은 범죄입니다.</div>
 </div></footer>`;

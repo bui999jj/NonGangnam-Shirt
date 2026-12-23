@@ -11,7 +11,7 @@
      addr  : 상세 주소     img   : 사진 경로 (예: 'img/reina.jpg')
      tags  : 해시태그
    ========================================================= */
-const TEL_MAIN = '010-0000-0000';
+const TEL_MAIN = '010-2151-6813';
 
 const REGIONS = [
  { slug:'bucheon', name:'부천', full:'경기 부천시', color:'#10405a',
