@@ -111,7 +111,7 @@ const VENUES = [
  { slug:'gangseo-easyhub', region:'gangseo', name:'강서 이지허브 셔츠룸', short:'이지허브', img:'img/gangseo-easyhub.jpg', imgPos:'center 80%',
    catch:'쉽고 편하게, 강서 모임의 허브',
    intro:'이지허브는 이름처럼 ‘쉽고 편하게’ 들를 수 있는 강서의 셔츠룸입니다. 룸 문화가 처음인 분도 부담 없이 시스템을 안내받을 수 있어 첫 방문 손님에게 추천합니다.' },
- { slug:'gangseo-luna', hyper:true, region:'gangseo', name:'강서 루나 셔츠룸', short:'루나', new:true,
+ { slug:'gangseo-luna', hyper:true, img:'img/gangseo-luna.jpg', imgPos:'center 25%', region:'gangseo', name:'강서 루나 셔츠룸', short:'루나', new:true,
    catch:'달빛 아래 강서의 밤, 루나',
    intro:'루나(Luna)는 ‘달’을 뜻합니다. 밤이 깊어질수록 빛나는 달처럼, 늦은 시간까지 분위기 있게 즐길 수 있는 강서의 셔츠룸입니다.' },
  { slug:'gangseo-ilbunji', region:'gangseo', name:'강서 일번지 셔츠룸', short:'일번지',
