@@ -123,7 +123,7 @@ const VENUES = [
  { slug:'sillim-jullumgi', hyper:true, region:'sillim', name:'신림 줄넘기 셔츠룸', short:'줄넘기',
    catch:'한 번 오면 리듬을 타는 곳, 신림 줄넘기',
    intro:'줄넘기는 이름처럼 유쾌하고 리듬감 있는 분위기가 매력인 신림의 셔츠룸입니다. 밤늦게까지 활기가 이어지는 신림 상권과 잘 어울리는, 부담 없이 즐기기 좋은 곳입니다.' },
- { slug:'yeouido-signiel', hyper:true, region:'yeouido', name:'여의도 시그니엘 셔츠룸', short:'시그니엘', hot:true,
+ { slug:'yeouido-signiel', hyper:true, img:'img/여의도시그니엘셔츠룸.jpg', imgPos:'45% 0%', region:'yeouido', name:'여의도 시그니엘 셔츠룸', short:'시그니엘', hot:true,
    catch:'여의도 비즈니스에 어울리는 시그니처 공간',
    intro:'시그니엘은 금융 1번지 여의도의 비즈니스 손님을 위한 셔츠룸입니다. 접대와 중요한 모임이 많은 지역 특성에 맞춰 품격 있는 응대를 지향합니다. 방문 전 룸과 결제 방식을 미리 상담받아 보세요.' },
  { slug:'guro-race', hyper:true, region:'guro', name:'구로 레이스 셔츠룸', short:'레이스',
