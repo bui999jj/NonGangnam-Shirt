@@ -90,7 +90,7 @@ const REGIONS = [
 /* type 은 모두 '셔츠룸'. hyper:true = 하이퍼퍼블릭(하퍼)도 함께 운영.
    catch = 한 줄 소개, intro = 본문 소개 */
 const VENUES = [
- { slug:'bucheon-reina', hyper:true, region:'bucheon', name:'부천 레이나 셔츠룸', short:'레이나', hot:true,
+ { slug:'bucheon-reina', hyper:true, img:'img/부천레이나셔츠룸.jpg', imgPos:'50% 27%', region:'bucheon', name:'부천 레이나 셔츠룸', short:'레이나', hot:true,
    catch:'‘여왕’이라는 이름처럼, 부천에서 대접받는 밤',
    intro:'레이나(Reina)는 스페인어로 ‘여왕’을 뜻합니다. 이름처럼 손님 한 분 한 분을 귀하게 모시는 것을 가장 중요하게 생각하는 부천의 셔츠룸입니다. 활기찬 셔츠룸 특유의 분위기 속에서도 세심한 응대를 원하는 분께 추천합니다.' },
  { slug:'bucheon-messe', hyper:true, region:'bucheon', name:'부천 메세 셔츠룸', short:'메세',
