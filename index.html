@@ -84,15 +84,6 @@ section{padding:90px 0}
 .stats span{color:var(--sub);font-size:13px}
 
 /* filters */
-.filters{display:flex;flex-direction:column;gap:14px;margin-bottom:34px}
-.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.tabs button{background:var(--bg2);color:var(--sub);border:1px solid var(--line);padding:10px 20px;font-size:14px;font-weight:500;transition:.2s}
-.tabs button:hover{color:#fff;border-color:#555}
-.tabs button.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
-.tabs.type button{padding:12px 32px;font-size:15px}
-.search{display:flex;max-width:460px;margin:0 auto;width:100%;border:1px solid var(--line)}
-.search input{flex:1;background:var(--bg2);border:none;color:#fff;padding:13px 16px;font-size:14px;outline:none;font-family:inherit}
-.search span{background:var(--gold);color:#111;padding:0 18px;display:flex;align-items:center;font-weight:700}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -207,8 +198,6 @@ footer .links a:hover{color:var(--gold)}
   .sec-hd h2{font-size:26px}
   .info{padding:12px}
   .thumb .mono{font-size:17px;letter-spacing:0}
-  .tabs.type button{padding:10px 18px;font-size:14px}
-  .tabs button{padding:8px 12px;font-size:13px}
   .info h3{font-size:15px}
   #grid{gap:10px}
   #grid .thumb .mono{font-size:15px}
@@ -234,8 +223,8 @@ footer .links a:hover{color:var(--gold)}
 <header><div class="wrap">
   <a href="#" class="logo"><span class="en gold">SHIRT WORLD</span><span class="ko">셔츠룸 월드</span></a>
   <nav id="nav"><ul>
-    <li><a href="#venues" onclick="setType('셔츠룸')">셔츠룸</a></li>
-    <li><a href="#venues" onclick="setType('하이퍼퍼블릭')">하이퍼퍼블릭</a></li>
+    <li><a href="#venues">셔츠룸</a></li>
+    <li><a href="posts/hyperpublic-guide.html">하이퍼퍼블릭</a></li>
     <li><a href="area.html">지역별 업소</a></li>
     <li><a href="board.html">가이드 매거진</a></li>
     <li><a href="#guide">이용안내</a></li>
@@ -260,7 +249,7 @@ footer .links a:hover{color:var(--gold)}
       <div class="kicker">HYPER PUBLIC ROOM</div>
       <h1>합리적인 주대<br><span class="gold">하이퍼퍼블릭</span></h1>
       <p>정찰제 주대, 투명한 시스템.<br>처음 방문해도 부담 없는 하이퍼퍼블릭룸을 소개합니다.</p>
-      <div class="cta"><a href="#venues" class="btn-gold" onclick="setType('하이퍼퍼블릭')">하이퍼퍼블릭 보기</a></div>
+      <div class="cta"><a href="posts/hyperpublic-guide.html" class="btn-gold">하이퍼퍼블릭 보기</a></div>
     </div>
   </div>
   <div class="slide" style="--img:radial-gradient(circle at 72% 45%,#0f2a4a 0,#06121f 45%,#000 80%)">
@@ -351,12 +340,7 @@ footer .links a:hover{color:var(--gold)}
 
 <!-- VENUES -->
 <section id="venues"><div class="wrap">
-  <div class="sec-hd"><div class="en">VENUE LIST</div><h2>지역별 <span class="gold">업소 정보</span></h2><p>원하는 지역과 업종을 선택해 보세요</p><div class="bar"></div></div>
-  <div class="filters">
-    <div class="tabs type" id="typeTabs"></div>
-    <div class="tabs" id="areaTabs"></div>
-    <div class="search"><input id="q" placeholder="업소명 · 지역 · 키워드 검색" oninput="render()"><span>검색</span></div>
-  </div>
+  <div class="sec-hd"><div class="en">VENUE LIST</div><h2>지역별 <span class="gold">업소 정보</span></h2><p>비강남 셔츠룸 업소를 한눈에 확인하세요</p><div class="bar"></div></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -395,14 +379,10 @@ const thumb=(v,big)=>`<div class="thumb" style="--img:${v.img?`url(${v.img})`:`r
   <div class="badges"><span class="bdg type">${v.type}</span>${v.hot?'<span class="bdg hot">HOT</span>':''}${v.new?'<span class="bdg new">NEW</span>':''}</div>
   ${big?'':`<span class="area-tag">${v.area}</span>`}</div>`;
 
-function tabs(){
-  $('#typeTabs').innerHTML=TYPES.map(t=>`<button class="${t===curType?'on':''}" onclick="setType('${t}')">${t}</button>`).join('');
-  $('#areaTabs').innerHTML=AREAS.map(a=>`<button class="${a===curArea?'on':''}" onclick="setArea('${a}')">${a}</button>`).join('');
-}
-function setArea(a){curArea=a;tabs();render()}
-function setType(t){curType=t;tabs();render()}
+function setArea(a){curArea=a;render()}
+function setType(t){curType=t;render()}
 function render(){
-  const q=$('#q').value.trim();
+  const q='';
   const list=VENUES.filter(v=>(curArea==='전체'||v.area===curArea)&&(curType==='전체'||v.type===curType)
     &&(!q||[v.name,v.area,v.addr,v.type,...v.tags].join(' ').includes(q)));
   $('#grid').innerHTML=list.length?list.map(v=>`
@@ -455,7 +435,7 @@ let c=0;const tgt=VENUES.length;const ci=setInterval(()=>{$('#cnt').textContent=
 
 document.addEventListener('keydown',e=>e.key==='Escape'&&closeM());
 
-tabs();render();
+render();
 </script>
 </body>
 </html>
