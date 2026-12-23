@@ -117,7 +117,7 @@ const VENUES = [
  { slug:'gangseo-ilbunji', img:'img/강서일번지셔츠룸.jpg', imgPos:'55% 58%', region:'gangseo', name:'강서 일번지 셔츠룸', short:'일번지',
    catch:'강서 셔츠룸의 1번지',
    intro:'일번지는 ‘강서에서 셔츠룸 하면 가장 먼저 떠오르는 곳’이 되겠다는 이름입니다. 회식·친구 모임·축하 자리 등 다양한 모임에 두루 어울리는 강서의 셔츠룸입니다.' },
- { slug:'magok-goldentower', hyper:true, region:'magok', name:'마곡 골든타워 셔츠룸', short:'골든타워', hot:true,
+ { slug:'magok-goldentower', hyper:true, img:'img/마곡골든타워셔츠룸.jpg', imgPos:'50% 85%', region:'magok', name:'마곡 골든타워 셔츠룸', short:'골든타워', hot:true,
    catch:'마곡 업무지구에 우뚝 선 골든타워',
    intro:'골든타워는 서울 서부 최대 업무지구인 마곡의 직장인 모임을 위한 셔츠룸입니다. 신흥 상권다운 깔끔한 분위기 속에서 퇴근 후 회식과 접대 자리를 편하게 즐길 수 있습니다.' },
  { slug:'sillim-jullumgi', hyper:true, img:'img/신림줄넘기셔츠룸.jpg', imgPos:'65% 0%', region:'sillim', name:'신림 줄넘기 셔츠룸', short:'줄넘기',
