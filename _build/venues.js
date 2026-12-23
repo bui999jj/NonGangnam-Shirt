@@ -120,7 +120,7 @@ const VENUES = [
  { slug:'magok-goldentower', hyper:true, region:'magok', name:'마곡 골든타워 셔츠룸', short:'골든타워', hot:true,
    catch:'마곡 업무지구에 우뚝 선 골든타워',
    intro:'골든타워는 서울 서부 최대 업무지구인 마곡의 직장인 모임을 위한 셔츠룸입니다. 신흥 상권다운 깔끔한 분위기 속에서 퇴근 후 회식과 접대 자리를 편하게 즐길 수 있습니다.' },
- { slug:'sillim-jullumgi', hyper:true, region:'sillim', name:'신림 줄넘기 셔츠룸', short:'줄넘기',
+ { slug:'sillim-jullumgi', hyper:true, img:'img/신림줄넘기셔츠룸.jpg', imgPos:'65% 0%', region:'sillim', name:'신림 줄넘기 셔츠룸', short:'줄넘기',
    catch:'한 번 오면 리듬을 타는 곳, 신림 줄넘기',
    intro:'줄넘기는 이름처럼 유쾌하고 리듬감 있는 분위기가 매력인 신림의 셔츠룸입니다. 밤늦게까지 활기가 이어지는 신림 상권과 잘 어울리는, 부담 없이 즐기기 좋은 곳입니다.' },
  { slug:'yeouido-signiel', hyper:true, img:'img/여의도시그니엘셔츠룸.jpg', imgPos:'45% 0%', region:'yeouido', name:'여의도 시그니엘 셔츠룸', short:'시그니엘', hot:true,
