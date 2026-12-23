@@ -64,7 +64,7 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
 <div class="wrap vdetail">
   <div class="vmain">
     <h2 class="st"><small>ABOUT</small>업소 소개</h2>
-    ${v.img?`<figure class="vphoto"><img src="${pre}${v.img}" alt="${v.name} 외관 사진" loading="lazy"><figcaption>${v.name} 외관</figcaption></figure>`:''}
+    ${v.img?`<figure class="vphoto"><img src="${pre}${v.img}" alt="${v.name} ${v.imgCap||'외관'} 사진" loading="lazy"><figcaption>${v.name} ${v.imgCap||'외관'}</figcaption></figure>`:''}
     <p class="rintro">${v.intro}</p>
     ${v.hyper?`<div class="tip"><b>💡 하이퍼퍼블릭(하퍼)도 함께 운영합니다</b><br>활기찬 셔츠룸은 물론, 세트 정찰제로 차분하게 즐기는 하이퍼퍼블릭도 이용할 수 있습니다. 예약할 때 원하는 쪽을 말씀해 주세요. <a class="ilink" href="${pre}posts/shirtroom-vs-hyperpublic.html">셔츠룸 vs 하이퍼퍼블릭 차이 보기 →</a></div>`:''}
     <h2 class="st"><small>INFO</small>이용 정보</h2>

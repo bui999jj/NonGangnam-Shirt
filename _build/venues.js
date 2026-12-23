@@ -129,7 +129,7 @@ const VENUES = [
  { slug:'guro-race', hyper:true, img:'img/구로레이스셔츠룸.jpg', imgPos:'35% 50%', region:'guro', name:'구로 레이스 셔츠룸', short:'레이스',
    catch:'G밸리 퇴근길, 가장 먼저 도착하는 곳',
    intro:'레이스는 구로디지털단지 직장인들의 퇴근 후 모임을 위한 셔츠룸입니다. 신도림·영등포와 가까워 회식 2차 장소로 이동이 편리합니다.' },
- { slug:'ilsan-pandora', hyper:true, region:'ilsan', name:'일산 판도라 셔츠룸', short:'판도라', new:true,
+ { slug:'ilsan-pandora', hyper:true, img:'img/일산판도라셔츠룸.jpg', imgPos:'52% 50%', imgCap:'실내 간판', region:'ilsan', name:'일산 판도라 셔츠룸', short:'판도라', new:true,
    catch:'열어보기 전엔 모르는 즐거움, 일산 판도라',
    intro:'판도라는 ‘열어보는 순간 새로운 즐거움이 펼쳐지는 상자’라는 콘셉트의 일산 셔츠룸입니다. 라페스타·웨스턴돔 상권과 가까워 일산·파주·김포 손님 모두 찾기 좋습니다.' },
 ];
