@@ -126,7 +126,7 @@ const VENUES = [
  { slug:'yeouido-signiel', hyper:true, img:'img/여의도시그니엘셔츠룸.jpg', imgPos:'45% 0%', region:'yeouido', name:'여의도 시그니엘 셔츠룸', short:'시그니엘', hot:true,
    catch:'여의도 비즈니스에 어울리는 시그니처 공간',
    intro:'시그니엘은 금융 1번지 여의도의 비즈니스 손님을 위한 셔츠룸입니다. 접대와 중요한 모임이 많은 지역 특성에 맞춰 품격 있는 응대를 지향합니다. 방문 전 룸과 결제 방식을 미리 상담받아 보세요.' },
- { slug:'guro-race', hyper:true, region:'guro', name:'구로 레이스 셔츠룸', short:'레이스',
+ { slug:'guro-race', hyper:true, img:'img/구로레이스셔츠룸.jpg', imgPos:'35% 50%', region:'guro', name:'구로 레이스 셔츠룸', short:'레이스',
    catch:'G밸리 퇴근길, 가장 먼저 도착하는 곳',
    intro:'레이스는 구로디지털단지 직장인들의 퇴근 후 모임을 위한 셔츠룸입니다. 신도림·영등포와 가까워 회식 2차 장소로 이동이 편리합니다.' },
  { slug:'ilsan-pandora', hyper:true, region:'ilsan', name:'일산 판도라 셔츠룸', short:'판도라', new:true,
