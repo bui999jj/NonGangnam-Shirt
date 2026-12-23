@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const POSTS = require('./posts.js');
 const { REGIONS, VENUES } = require('./venues.js');
+const ART = require('./guide-art.js');   // 필독 가이드 애니메이션 그림
 
 const SITE = 'https://bui999jj.github.io/NonGangnam-Shirt';   // ← 도메인이 바뀌면 여기만 수정
 const BRAND = '셔츠룸 월드';
@@ -10,6 +11,9 @@ const ROOT = path.join(__dirname, '..');
 const bySlug = Object.fromEntries(POSTS.map(p => [p.slug, p]));
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const strip = s => s.replace(/<[^>]+>/g,'');
+const art = (p, pre, lazy=true) => `<img src="${pre}${ART[p.slug].file}" alt="${ART[p.slug].alt}" width="1200" height="675"${lazy?' loading="lazy"':''}>`;
+fs.mkdirSync(path.join(ROOT, 'img/guide'), { recursive:true });
+for (const a of Object.values(ART)) fs.writeFileSync(path.join(ROOT, a.file), a.svg);
 
 const header = (pre, on='board') => `
 <div class="topbar"><div class="wrap"><span>강남 밖 프리미엄 셔츠룸 · 하이퍼퍼블릭 <b>통합 가이드</b></span><span class="r">24시간 예약 상담 <b>010-2151-6813</b></span></div></div>
@@ -73,7 +77,7 @@ for (const p of POSTS) {
   const { html, toc } = renderBody(p, pre);
   const minutes = Math.max(3, Math.round(strip(p.body).length / 500));
   const ld = [
-    { '@context':'https://schema.org', '@type':'Article', headline:p.seoTitle, description:p.desc,
+    { '@context':'https://schema.org', '@type':'Article', headline:p.seoTitle, description:p.desc, image:encodeURI(`${SITE}/${ART[p.slug].og}`),
       datePublished:p.date, dateModified:p.date, author:{'@type':'Organization',name:BRAND},
       publisher:{'@type':'Organization',name:BRAND}, mainEntityOfPage:url, keywords:p.keywords },
     { '@context':'https://schema.org', '@type':'FAQPage',
@@ -87,7 +91,8 @@ for (const p of POSTS) {
   const idx = POSTS.indexOf(p), prev = POSTS[idx-1], next = POSTS[idx+1];
 
   const page = head({ title:`${p.seoTitle} | ${BRAND}`, desc:p.desc, keywords:p.keywords, url, pre,
-    extra:`<script type="application/ld+json">${JSON.stringify(ld)}</script>` })
+    extra:`<meta property="og:image" content="${encodeURI(`${SITE}/${ART[p.slug].og}`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>` })
   + header(pre) + `
 <div id="progress"></div>
 <article class="post">
@@ -98,6 +103,7 @@ for (const p of POSTS) {
     <div class="meta">${BRAND} 에디터 · <time datetime="${p.date}">${p.date.replace(/-/g,'.')}</time> · 읽는 시간 약 ${minutes}분</div>
   </div></div>
   <div class="wrap narrow">
+    <figure class="gart">${art(p, pre, false)}</figure>
     <p class="lead">${p.hook}</p>
     <div class="content">${html}</div>
 
@@ -106,7 +112,7 @@ for (const p of POSTS) {
     </section>
 
     <section class="related"><h2>이 글을 읽은 분들이 함께 본 글</h2><div class="rgrid">
-      ${related.map(r=>`<a href="${r.slug}.html" class="rcard"><div class="rth" style="--c:${r.color}"><span>${r.cat}</span></div><b>${r.title}</b></a>`).join('')}
+      ${related.map(r=>`<a href="${r.slug}.html" class="rcard"><div class="rth">${art(r, pre)}</div><b>${r.title}</b></a>`).join('')}
     </div></section>
 
     <div class="pager">
@@ -144,8 +150,8 @@ const board = head({ title:`셔츠룸·하이퍼퍼블릭 가이드 매거진 | 
   </div>
   <ul class="plist" id="plist">
   ${POSTS.map(p=>`<li data-c="${p.cat}"><a href="posts/${p.slug}.html">
-    <div class="th" style="--c:${p.color}"><span>${p.cat}</span></div>
-    <div class="tx"><b>${p.title}</b><p>${p.desc}</p><small>${p.date.replace(/-/g,'.')} · ${BRAND}</small></div></a></li>`).join('')}
+    <div class="th">${art(p, '')}</div>
+    <div class="tx"><b>${p.title}</b><p>${p.desc}</p><small>${p.cat} · ${p.date.replace(/-/g,'.')} · ${BRAND}</small></div></a></li>`).join('')}
   </ul>
 </div>` + footer('') + `
 <script>
@@ -163,8 +169,8 @@ const latest = `<!-- POSTS:START -->
 <section id="magazine" style="padding-top:0"><div class="wrap">
   <div class="sec-hd"><div class="en">GUIDE MAGAZINE</div><h2>알고 가면 <span class="gold">더 즐겁다</span></h2><p>처음 가는 분을 위한 필독 가이드</p><div class="bar"></div></div>
   <div class="grid">${POSTS.slice(0,8).map(p=>`
-    <a class="card" href="posts/${p.slug}.html"><div class="thumb" style="--img:radial-gradient(circle at 30% 30%,${p.color},#0a0a0c 85%)"><div class="mono" style="font-size:19px;font-family:'Noto Sans KR';font-weight:700;line-height:1.4">${p.title}</div><div class="badges"><span class="bdg type">${p.cat}</span></div></div>
-    <div class="info"><p style="font-size:13px;color:var(--sub);flex:1">${p.desc.slice(0,60)}…</p><span class="call" style="margin-top:12px">자세히 보기</span></div></a>`).join('')}
+    <a class="card" href="posts/${p.slug}.html"><div class="thumb gthumb">${art(p, '')}</div>
+    <div class="info"><h3 class="gtit">${p.title}</h3><p style="font-size:13px;color:var(--sub);flex:1">${p.desc.slice(0,60)}…</p><span class="call" style="margin-top:12px">자세히 보기</span></div></a>`).join('')}
   </div>
   <div style="text-align:center;margin-top:30px"><a href="board.html" class="hd-call" style="display:inline-block">가이드 전체 보기 →</a></div>
 </div></section>
