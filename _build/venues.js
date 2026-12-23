@@ -114,7 +114,7 @@ const VENUES = [
  { slug:'gangseo-luna', hyper:true, img:'img/gangseo-luna.jpg', imgPos:'center 25%', region:'gangseo', name:'강서 루나 셔츠룸', short:'루나', new:true,
    catch:'달빛 아래 강서의 밤, 루나',
    intro:'루나(Luna)는 ‘달’을 뜻합니다. 밤이 깊어질수록 빛나는 달처럼, 늦은 시간까지 분위기 있게 즐길 수 있는 강서의 셔츠룸입니다.' },
- { slug:'gangseo-ilbunji', region:'gangseo', name:'강서 일번지 셔츠룸', short:'일번지',
+ { slug:'gangseo-ilbunji', img:'img/gangseo-ilbunji.jpg', imgPos:'55% 58%', region:'gangseo', name:'강서 일번지 셔츠룸', short:'일번지',
    catch:'강서 셔츠룸의 1번지',
    intro:'일번지는 ‘강서에서 셔츠룸 하면 가장 먼저 떠오르는 곳’이 되겠다는 이름입니다. 회식·친구 모임·축하 자리 등 다양한 모임에 두루 어울리는 강서의 셔츠룸입니다.' },
  { slug:'magok-goldentower', hyper:true, region:'magok', name:'마곡 골든타워 셔츠룸', short:'골든타워', hot:true,
