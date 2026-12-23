@@ -237,3 +237,6 @@ footer{background:#000;border-top:1px solid var(--line);padding:50px 0 50px;font
   .guide-body .vrow{grid-template-columns:1fr}
   .cta-2{flex-direction:column}
 }
+.vphoto{margin:0 0 22px;border:1px solid var(--line);background:#000}
+.vphoto img{display:block;width:100%;max-height:640px;object-fit:contain}
+.vphoto figcaption{font-size:13px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line)}

@@ -9,6 +9,7 @@
      tel   : 업소 전화번호 (비우면 대표번호 TEL_MAIN 사용)
      price : 주대          hours : 영업시간
      addr  : 상세 주소     img   : 사진 경로 (예: 'img/reina.jpg')
+     imgPos: 사진에서 보여줄 위치 (예: 'center 80%' = 아래쪽, 기본은 가운데)
      tags  : 해시태그
    ========================================================= */
 const TEL_MAIN = '010-2151-6813';
@@ -107,7 +108,7 @@ const VENUES = [
  { slug:'gongdeok-trump', region:'mapo-gongdeok', name:'마포 공덕 트럼프 셔츠룸', short:'트럼프',
    catch:'회식의 마지막 한 수, 공덕의 트럼프 카드',
    intro:'트럼프는 ‘으뜸패’라는 뜻처럼 공덕 직장인 회식의 마지막을 확실하게 책임지는 셔츠룸입니다. 4개 노선이 만나는 공덕역 상권에 있어 여의도·광화문·홍대 어디서든 모이기 편합니다.' },
- { slug:'gangseo-easyhub', region:'gangseo', name:'강서 이지허브 셔츠룸', short:'이지허브',
+ { slug:'gangseo-easyhub', region:'gangseo', name:'강서 이지허브 셔츠룸', short:'이지허브', img:'img/gangseo-easyhub.jpg', imgPos:'center 80%',
    catch:'쉽고 편하게, 강서 모임의 허브',
    intro:'이지허브는 이름처럼 ‘쉽고 편하게’ 들를 수 있는 강서의 셔츠룸입니다. 룸 문화가 처음인 분도 부담 없이 시스템을 안내받을 수 있어 첫 방문 손님에게 추천합니다.' },
  { slug:'gangseo-luna', hyper:true, region:'gangseo', name:'강서 루나 셔츠룸', short:'루나', new:true,

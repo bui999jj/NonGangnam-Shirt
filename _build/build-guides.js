@@ -15,7 +15,7 @@ module.exports = function (ctx) {
   const report = [];
 
   const venueRows = (list, pre) => list.map(v => `<article class="vrow" id="${v.slug}">
-      <a class="vth" href="${pre}venue/${v.slug}.html" style="--img:${bg(v)}"><div class="badges">${badges(v)}</div>${v.img?'':`<span class="mono">${v.short}</span>`}</a>
+      <a class="vth" href="${pre}venue/${v.slug}.html" style="--img:${bg(v)};background-position:${v.imgPos||'center'}"><div class="badges">${badges(v)}</div>${v.img?'':`<span class="mono">${v.short}</span>`}</a>
       <div class="vtx">
         <h3><a href="${pre}venue/${v.slug}.html">${v.name}</a></h3>
         <p class="catch">“${v.catch}”</p>
