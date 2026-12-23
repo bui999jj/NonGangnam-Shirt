@@ -96,7 +96,7 @@ const VENUES = [
  { slug:'bucheon-messe', hyper:true, img:'img/부천메세셔츠룸.jpg', imgPos:'0% 90%', region:'bucheon', name:'부천 메세 셔츠룸', short:'메세',
    catch:'모임이 모이는 곳, 부천 회식 2차의 정답',
    intro:'메세(Messe)는 독일어로 ‘박람회·모임의 장’을 뜻합니다. 그 이름처럼 친구 모임, 팀 회식, 축하 자리까지 여럿이 함께 즐기기 좋은 부천의 셔츠룸입니다. 인원과 목적을 미리 말하면 자리에 맞게 안내받을 수 있습니다.' },
- { slug:'gyeyang-bunny', hyper:true, region:'incheon-gyeyang', name:'인천 계양 버니 셔츠룸', short:'버니', new:true,
+ { slug:'gyeyang-bunny', hyper:true, img:'img/인천계양버니셔츠룸.jpg', imgPos:'50% 90%', region:'incheon-gyeyang', name:'인천 계양 버니 셔츠룸', short:'버니', new:true,
    catch:'밝고 경쾌한 에너지, 계양의 상큼한 셔츠룸',
    intro:'버니는 이름처럼 밝고 경쾌한 분위기가 매력인 인천 계양의 셔츠룸입니다. 부천·김포와 가까운 위치 덕분에 인천 북부와 경기 서부 손님 모두가 편하게 찾을 수 있습니다.' },
  { slug:'sinchon-castle', img:'img/신촌캐슬셔츠룸.jpg', imgPos:'58% 0%', region:'sinchon', name:'신촌 캐슬 셔츠룸', short:'캐슬', hot:true,
