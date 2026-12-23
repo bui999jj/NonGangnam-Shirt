@@ -46,7 +46,6 @@ module.exports = function (ctx) {
 </div></div>
 <div class="wrap narrow">
   <p class="lead">${lead}</p>
-  <div class="toc"><b>📑 목차</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></div>
   <div class="content guide-body">${body}</div>
   ${cta(r.name)}
   <section class="pfaq"><h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>

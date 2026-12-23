@@ -99,7 +99,6 @@ for (const p of POSTS) {
   </div></div>
   <div class="wrap narrow">
     <p class="lead">${p.hook}</p>
-    <div class="toc"><b>📑 목차</b><ol>${toc.map(([id,t])=>`<li><a href="#${id}">${t}</a></li>`).join('')}</ol></div>
     <div class="content">${html}</div>
 
     <section class="pfaq"><h2>자주 묻는 질문</h2>
