@@ -23,76 +23,25 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
   for (const d of ['area', 'venue']) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
 
   /* ---------- 지역 목록 ---------- */
-  const areaIndex = head({ title:`지역별 셔츠룸 안내 | 부천·인천·신촌·강서·마곡·여의도 | ${BRAND}`,
+  const areaIndex = head({ title:`지역별 셔츠룸·룸싸롱 안내 | 부천·인천·신촌·강서·마곡·여의도 | ${BRAND}`,
       desc:`${REGIONS.map(r=>r.name).join('·')} 등 비강남 지역별 셔츠룸 정보. 지역 특징과 업소 소개를 한눈에 확인하세요.`,
-      keywords: REGIONS.map(r=>r.name+' 셔츠룸').join(', '), url:`${SITE}/area.html`, pre:'',
+      keywords: REGIONS.map(r=>r.name+' 셔츠룸, '+r.name+' 룸싸롱').join(', '), url:`${SITE}/area.html`, pre:'',
       extra: ld(crumbLd([['홈',SITE+'/'],['지역별 업소',SITE+'/area.html']])) })
   + header('', 'area') + `
 <div class="board-hero"><div class="wrap"><div class="en">AREA GUIDE</div>
-  <h1>지역별 <span class="gold">셔츠룸 안내</span></h1><p>우리 동네 상권의 특징과 업소를 한 번에</p></div></div>
+  <h1>지역별 <span class="gold">셔츠룸 · 룸싸롱</span></h1><p>우리 동네 상권의 특징과 업소, 룸 고르는 법까지 한 번에</p></div></div>
 <div class="wrap areas">
-  ${REGIONS.map(r=>`<a class="acard" href="area/${r.slug}.html" style="--c:${r.color}">
+  ${REGIONS.map(r=>`<div class="acard" style="--c:${r.color}">
     <div class="atop"><b>${r.name}</b><span>${vIn(r).length}곳</span></div>
     <p>${r.headline}</p>
     <ul>${vIn(r).map(v=>`<li>${v.short}</li>`).join('')}</ul>
-    <em>지역 안내 보기 →</em></a>`).join('')}
+    <div class="alinks"><a href="area/${r.slug}.html">${r.name} 셔츠룸 →</a><a href="roomsalon/${r.slug}.html">${r.name} 룸싸롱 →</a></div></div>`).join('')}
 </div>` + footer('');
   fs.writeFileSync(path.join(ROOT, 'area.html'), areaIndex);
 
-  /* ---------- 지역 상세 ---------- */
-  for (const r of REGIONS) {
-    const pre = '../', list = vIn(r), url = `${SITE}/area/${r.slug}.html`;
-    const hasH = list.some(v=>v.hyper);
-    const title = `${r.name} 셔츠룸${hasH?'·하이퍼퍼블릭':''} 추천 ${list.length}곳 | ${r.name} 지역 특징·업소 정보 | ${BRAND}`;
-    const desc = `${r.name} 셔츠룸 ${list.map(v=>v.short).join('·')} 소개. ${r.headline}. 주요 상권·교통·이용 팁까지 정리했습니다.`;
-    const page = head({ title, desc, keywords:`${r.name} 셔츠룸, ${r.name} 셔츠룸 추천, ${hasH?r.name+' 하이퍼퍼블릭, '+r.name+' 하퍼, ':''}${list.map(v=>v.name).join(', ')}`, url, pre,
-      extra: ld(crumbLd([['홈',SITE+'/'],['지역별 업소',SITE+'/area.html'],[r.name,url]]))
-           + ld({ '@context':'https://schema.org', '@type':'ItemList', name:`${r.name} 셔츠룸`,
-                  itemListElement: list.map((v,i)=>({ '@type':'ListItem', position:i+1, name:v.name, url:`${SITE}/venue/${v.slug}.html` })) }) })
-    + header(pre, 'area') + `
-<div class="post-hero" style="--c:${r.color}"><div class="wrap">
-  <nav class="crumb"><a href="${pre}index.html">홈</a> › <a href="${pre}area.html">지역별 업소</a> › <span>${r.name}</span></nav>
-  <span class="cat">AREA · ${r.name}</span>
-  <h1>${r.name} 셔츠룸 <span class="gold">${list.length}곳</span></h1>
-  <p class="sub">${r.headline}</p>
-  <div class="chips">${list.map(v=>`<a href="#${v.slug}">${v.short}</a>`).join('')}</div>
-</div></div>
-
-<div class="wrap">
-  <section class="region">
-    <h2 class="st"><small>AREA FEATURE</small>${r.name} 지역 특징</h2>
-    <div class="rgrid2">
-      <div><p class="rintro">${r.intro}</p>
-        <ul class="check">${r.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>
-      <div class="rbox">
-        <dl><dt>📍 주요 상권</dt><dd>${r.hub}</dd><dt>🚇 지하철</dt><dd>${r.subway}</dd><dt>🏙 행정구역</dt><dd>${r.full}</dd></dl>
-        <div class="tip"><b>💡 이용 팁</b><br>${r.tip}</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="vlist">
-    <h2 class="st"><small>VENUE</small>${r.name} 셔츠룸 업소 소개</h2>
-    ${list.map(v=>`<article class="vrow" id="${v.slug}">
-      <a class="vth" href="${pre}venue/${v.slug}.html" style="--img:${bg(v)}"><div class="badges">${badges(v)}</div>${v.img?'':`<span class="mono">${v.short}</span>`}</a>
-      <div class="vtx">
-        <h3><a href="${pre}venue/${v.slug}.html">${v.name}</a></h3>
-        <p class="catch">“${v.catch}”</p>
-        <p>${v.intro}</p>
-        ${infoTable(v)}
-        ${btns(v, pre)}
-      </div></article>`).join('')}
-  </section>
-
-  <section class="others">
-    <h2 class="st"><small>OTHER AREAS</small>다른 지역 둘러보기</h2>
-    <div class="chips big">${REGIONS.filter(x=>x!==r).map(x=>`<a href="${x.slug}.html">${x.name} <small>${vIn(x).length}</small></a>`).join('')}</div>
-  </section>
-
-  <div class="cta-box"><div><b>처음 방문이라면?</b><p>주대 확인법부터 매너까지, 가기 전에 3분만 읽어보세요.</p></div><a class="btn-gold" href="${pre}posts/first-visit-checklist.html">첫 방문 체크리스트 →</a></div>
-</div>` + footer(pre);
-    fs.writeFileSync(path.join(ROOT, 'area', r.slug + '.html'), page);
-  }
+  /* ---------- 지역 상세: <지역> 셔츠룸 / <지역> 룸싸롱 가이드 ---------- */
+  const report = require('./build-guides.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn });
+  console.log('지역 가이드 글자수(본문):\n  ' + report.join('\n  '));
 
   /* ---------- 업소 상세 ---------- */
   const regionBy = Object.fromEntries(REGIONS.map(r => [r.slug, r]));

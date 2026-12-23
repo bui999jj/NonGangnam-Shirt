@@ -179,7 +179,7 @@ require('./build-areas.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, 
 
 /* ---------- sitemap / robots ---------- */
 const urls = ['/', '/board.html', '/area.html', ...POSTS.map(p => `/posts/${p.slug}.html`),
-  ...REGIONS.map(r => `/area/${r.slug}.html`), ...VENUES.map(v => `/venue/${v.slug}.html`)];
+  ...REGIONS.map(r => `/area/${r.slug}.html`), ...REGIONS.map(r => `/roomsalon/${r.slug}.html`), ...VENUES.map(v => `/venue/${v.slug}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('\n')}
