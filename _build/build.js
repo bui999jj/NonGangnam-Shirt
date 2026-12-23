@@ -22,7 +22,7 @@ const header = (pre, on='board') => `
     <li><a href="${pre}index.html#guide">이용안내</a></li>
     <li><a href="${pre}index.html#faq">자주묻는질문</a></li>
   </ul></nav>
-  <a href="tel:01021516813" class="hd-call">☎ 전화문의</a>
+  <div class="hd-btns"><a href="tel:01021516813" class="hd-call">☎ 전화문의</a><a href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" class="hd-call hd-kakao">💬 카톡문의</a></div>
   <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="메뉴">☰</button>
 </div></header>`;
 

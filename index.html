@@ -42,6 +42,9 @@ nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;bac
 nav a:hover::after{width:100%}
 .hd-call{border:1px solid var(--gold);color:var(--gold);padding:9px 18px;font-size:14px;font-weight:700}
 .hd-call:hover{background:var(--gold);color:#111}
+.hd-btns{display:flex;gap:8px}
+.hd-kakao{border-color:#fee500;color:#fee500}
+.hd-kakao:hover{background:#fee500!important;color:#3a1d1d!important}
 .burger{display:none;background:none;color:var(--gold);font-size:26px}
 
 /* hero */
@@ -115,6 +118,9 @@ section{padding:90px 0}
 #grid .info h3{font-size:16px;margin-bottom:10px}
 #grid .tags{margin-bottom:10px}
 #grid .call{padding:8px;font-size:13px}
+#grid .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+#grid .kk-c{border-color:#fee500;color:#fee500}
+#grid .kk-c:hover{background:#fee500;color:#3a1d1d}
 .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:60px 0}
 
 /* guide */
@@ -184,7 +190,7 @@ footer .links a:hover{color:var(--gold)}
   nav ul{flex-direction:column;gap:0}
   nav li a{display:block;padding:16px 24px;border-top:1px solid var(--line)}
   .burger{display:block}
-  .hd-call{display:none}
+  .hd-btns{display:none}
   .hero{height:460px}
   .hero h1{font-size:32px}
   .hero p{font-size:14px}
@@ -205,6 +211,7 @@ footer .links a:hover{color:var(--gold)}
   #grid .info{padding:10px}
   #grid .info h3{font-size:14px;margin-bottom:8px}
   #grid .call{padding:7px 4px;font-size:12px}
+  #grid .cbtns{grid-template-columns:1fr;gap:5px}
   .tags{display:none}
   .float{display:none}
   .mbody .grid2{grid-template-columns:1fr}
@@ -230,7 +237,7 @@ footer .links a:hover{color:var(--gold)}
     <li><a href="#guide">이용안내</a></li>
     <li><a href="#faq">자주묻는질문</a></li>
   </ul></nav>
-  <a href="tel:01021516813" class="hd-call">☎ 전화문의</a>
+  <div class="hd-btns"><a href="tel:01021516813" class="hd-call">☎ 전화문의</a><a href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" class="hd-call hd-kakao">💬 카톡문의</a></div>
   <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
 </div></header>
 
@@ -391,7 +398,7 @@ function render(){
      <div class="info">
        <h3>${v.name}</h3>
        <div class="tags">${v.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
-       <a class="call" href="tel:${v.tel.replace(/-/g,'')}" onclick="event.stopPropagation()">☎ 전화문의</a>
+       <div class="cbtns"><a class="call" href="tel:${v.tel.replace(/-/g,'')}" onclick="event.stopPropagation()">☎ 전화문의</a><a class="call kk-c" href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 카톡문의</a></div>
      </div></div>`).join(''):'<div class="empty">해당 조건의 업소가 아직 없습니다. 곧 업데이트됩니다.</div>';
 }
 function openM(i){
@@ -402,7 +409,7 @@ function openM(i){
    <div><em>규모</em><span>${v.rooms}</span></div><div><em>위치</em><span>${v.addr}</span></div></div>
    <p class="desc">${v.desc}</p>
    <div class="tags">${v.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
-   <div class="acts"><a class="btn-gold" href="tel:${v.tel.replace(/-/g,'')}">☎ 전화문의</a><a href="#" style="background:var(--kakao);color:#3a1d1d">💬 카톡 문의</a></div></div>`;
+   <div class="acts"><a class="btn-gold" href="tel:${v.tel.replace(/-/g,'')}">☎ 전화문의</a><a href="https://open.kakao.com/o/sauu3J2i" target="_blank" rel="noopener" style="background:var(--kakao);color:#3a1d1d">💬 카톡 문의</a></div></div>`;
   $('#modal').classList.add('on');
 }
 function closeM(){$('#modal').classList.remove('on')}
