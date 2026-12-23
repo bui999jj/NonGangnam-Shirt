@@ -93,7 +93,7 @@ const VENUES = [
  { slug:'bucheon-reina', hyper:true, img:'img/부천레이나셔츠룸.jpg', imgPos:'50% 27%', region:'bucheon', name:'부천 레이나 셔츠룸', short:'레이나', hot:true,
    catch:'‘여왕’이라는 이름처럼, 부천에서 대접받는 밤',
    intro:'레이나(Reina)는 스페인어로 ‘여왕’을 뜻합니다. 이름처럼 손님 한 분 한 분을 귀하게 모시는 것을 가장 중요하게 생각하는 부천의 셔츠룸입니다. 활기찬 셔츠룸 특유의 분위기 속에서도 세심한 응대를 원하는 분께 추천합니다.' },
- { slug:'bucheon-messe', hyper:true, region:'bucheon', name:'부천 메세 셔츠룸', short:'메세',
+ { slug:'bucheon-messe', hyper:true, img:'img/부천메세셔츠룸.jpg', imgPos:'0% 90%', region:'bucheon', name:'부천 메세 셔츠룸', short:'메세',
    catch:'모임이 모이는 곳, 부천 회식 2차의 정답',
    intro:'메세(Messe)는 독일어로 ‘박람회·모임의 장’을 뜻합니다. 그 이름처럼 친구 모임, 팀 회식, 축하 자리까지 여럿이 함께 즐기기 좋은 부천의 셔츠룸입니다. 인원과 목적을 미리 말하면 자리에 맞게 안내받을 수 있습니다.' },
  { slug:'gyeyang-bunny', hyper:true, region:'incheon-gyeyang', name:'인천 계양 버니 셔츠룸', short:'버니', new:true,
