@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const POSTS = require('./posts.js');
 const { REGIONS, VENUES } = require('./venues.js');
+const SEO = require('./seo.js');         // 페이지별 검색 제목·설명
 const ART = require('./guide-art.js');   // 필독 가이드 애니메이션 그림
 
 const SITE = 'https://bui999jj.github.io/NonGangnam-Shirt';   // ← 도메인이 바뀌면 여기만 수정
@@ -38,17 +39,24 @@ const footer = (pre) => `
   <div class="warn">본 사이트는 업소 정보를 제공하는 광고·안내 플랫폼이며, 게재된 주대·영업시간은 업소 사정에 따라 변경될 수 있습니다. 19세 미만 청소년의 출입 및 이용을 금합니다. 음주운전은 범죄입니다.</div>
 </div></footer>`;
 
-const head = ({title, desc, keywords, url, pre, extra=''}) => `<!DOCTYPE html>
+/* 제목·설명·공유 태그. 문구는 seo.js, 대표 이미지는 image(사이트 기준 경로) */
+const seoOf = url => { const m = SEO[url.replace(SITE, '')]; if (!m) throw new Error('seo.js 에 없음: ' + url); return m; };
+const IMAGES = {};   // sitemap 이미지 목록
+const metaTags = (url, image) => { const [title, desc] = seoOf(url), img = encodeURI(`${SITE}/${image}`); IMAGES[url] = img;
+  return `<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="${BRAND}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${img}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">`; };
+const head = ({keywords, url, pre, image, type='article', extra=''}) => `<!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+${metaTags(url, image)}
 ${keywords?`<meta name="keywords" content="${esc(keywords)}">`:''}
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="${BRAND}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="${type}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${pre}assets/board.css">
@@ -77,7 +85,7 @@ for (const p of POSTS) {
   const { html, toc } = renderBody(p, pre);
   const minutes = Math.max(3, Math.round(strip(p.body).length / 500));
   const ld = [
-    { '@context':'https://schema.org', '@type':'Article', headline:p.seoTitle, description:p.desc, image:encodeURI(`${SITE}/${ART[p.slug].og}`),
+    { '@context':'https://schema.org', '@type':'Article', headline:p.title, description:seoOf(url)[1], image:encodeURI(`${SITE}/${ART[p.slug].og}`),
       datePublished:p.date, dateModified:p.date, author:{'@type':'Organization',name:BRAND},
       publisher:{'@type':'Organization',name:BRAND}, mainEntityOfPage:url, keywords:p.keywords },
     { '@context':'https://schema.org', '@type':'FAQPage',
@@ -90,9 +98,8 @@ for (const p of POSTS) {
   const related = p.related.map(s => bySlug[s]).filter(Boolean);
   const idx = POSTS.indexOf(p), prev = POSTS[idx-1], next = POSTS[idx+1];
 
-  const page = head({ title:`${p.seoTitle} | ${BRAND}`, desc:p.desc, keywords:p.keywords, url, pre,
-    extra:`<meta property="og:image" content="${encodeURI(`${SITE}/${ART[p.slug].og}`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` })
+  const page = head({ keywords:p.keywords, url, pre, image:ART[p.slug].og,
+    extra:`<script type="application/ld+json">${JSON.stringify(ld)}</script>` })
   + header(pre) + `
 <div id="progress"></div>
 <article class="post">
@@ -131,16 +138,15 @@ addEventListener('scroll',()=>{const h=document.documentElement;document.getElem
 
 /* ---------- board list ---------- */
 const cats = ['전체', ...new Set(POSTS.map(p => p.cat))];
-const board = head({ title:`셔츠룸·하이퍼퍼블릭 가이드 매거진 | ${BRAND}`,
-  desc:'셔츠룸·하이퍼퍼블릭 처음 가는 법, 주대·추가비용, 예약, 매너, 접대 장소 고르는 법까지. 비강남 룸 이용 가이드 모음.',
+const board = head({ image:ART['first-visit-checklist'].og, type:'website',
   keywords:'셔츠룸 가이드, 하이퍼퍼블릭 가이드, 셔츠룸 주대, 룸 이용방법', url:`${SITE}/board.html`, pre:'',
   extra:`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ItemList',
     itemListElement:POSTS.map((p,i)=>({'@type':'ListItem',position:i+1,url:`${SITE}/posts/${p.slug}.html`,name:p.title}))})}</script>` })
 + header('') + `
 <div class="board-hero"><div class="wrap">
   <div class="en">GUIDE MAGAZINE</div>
-  <h1>알고 가면 <span class="gold">더 즐겁다</span></h1>
-  <p>셔츠룸·하이퍼퍼블릭, 처음부터 끝까지 필요한 모든 정보</p>
+  <h1>셔츠룸·하이퍼퍼블릭 <span class="gold">이용 가이드</span></h1>
+  <p>알고 가면 더 즐겁다. 처음부터 끝까지 필요한 모든 정보</p>
 </div></div>
 <div class="wrap board">
   <div class="cats">${cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join('')}</div>
@@ -178,16 +184,26 @@ const latest = `<!-- POSTS:START -->
 if (index.includes('<!-- POSTS:START -->')) index = index.replace(/<!-- POSTS:START -->[\s\S]*?<!-- POSTS:END -->/, latest);
 else index = index.replace('<!-- PARTNER -->', latest + '\n\n<!-- PARTNER -->');
 if (!index.includes('<li><a href="board.html">')) index = index.replace('<li><a href="#guide">이용안내</a></li>', '<li><a href="board.html">가이드 매거진</a></li>\n    <li><a href="#guide">이용안내</a></li>');
+const home = SITE + '/';
+const homeSeo = `<!-- SEO:START (seo.js 에서 수정) -->
+${metaTags(home, ART['shirtroom-guide'].og)}
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<script type="application/ld+json">${JSON.stringify([
+  { '@context':'https://schema.org', '@type':'WebSite', name:BRAND, alternateName:'SHIRT WORLD', url:home, inLanguage:'ko-KR', description:seoOf(home)[1] },
+  { '@context':'https://schema.org', '@type':'ItemList', name:'지역별 셔츠룸 업소', itemListElement:VENUES.map((v,i)=>({'@type':'ListItem',position:i+1,name:v.name,url:`${SITE}/venue/${v.slug}.html`})) }])}</script>
+<!-- SEO:END -->`;
+index = index.replace(/<!-- SEO:START[\s\S]*?<!-- SEO:END -->/, () => homeSeo);
 fs.writeFileSync(idxPath, index);
 
-require('./build-areas.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, esc });
+require('./build-areas.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, esc, seoOf });
 
 /* ---------- sitemap / robots ---------- */
 const urls = ['/', '/board.html', '/area.html', ...POSTS.map(p => `/posts/${p.slug}.html`),
   ...REGIONS.map(r => `/area/${r.slug}.html`), ...REGIONS.map(r => `/roomsalon/${r.slug}.html`), ...VENUES.map(v => `/venue/${v.slug}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod><image:image><image:loc>${IMAGES[SITE+u]}</image:loc></image:image></url>`).join('\n')}
 </urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 

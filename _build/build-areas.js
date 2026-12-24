@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, esc }) {
+module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, esc, seoOf }) {
   const vIn = r => VENUES.filter(v => v.region === r.slug);
   const telHref = t => 'tel:' + t.replace(/-/g, '');
   const ld = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -27,8 +27,7 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
   for (const d of ['area', 'venue']) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
 
   /* ---------- 지역 목록 ---------- */
-  const areaIndex = head({ title:`지역별 셔츠룸·룸싸롱 안내 | 부천·인천·신촌·강서·마곡·여의도 | ${BRAND}`,
-      desc:`${REGIONS.map(r=>r.name).join('·')} 등 비강남 지역별 셔츠룸 정보. 지역 특징과 업소 소개를 한눈에 확인하세요.`,
+  const areaIndex = head({ image:rphoto(REGIONS[0], '셔츠룸'), type:'website',
       keywords: REGIONS.map(r=>r.name+' 셔츠룸, '+r.name+' 룸싸롱').join(', '), url:`${SITE}/area.html`, pre:'',
       extra: ld(crumbLd([['홈',SITE+'/'],['지역별 업소',SITE+'/area.html']])) })
   + header('', 'area') + `
@@ -45,7 +44,7 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
   fs.writeFileSync(path.join(ROOT, 'area.html'), areaIndex);
 
   /* ---------- 지역 상세: <지역> 셔츠룸 / <지역> 룸싸롱 가이드 ---------- */
-  const report = require('./build-guides.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn, rphoto, rimg });
+  const report = require('./build-guides.js')({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, footer, ld, crumbLd, bg, badges, infoTable, btns, vIn, rphoto, rimg, seoOf });
   console.log('지역 가이드 글자수(본문):\n  ' + report.join('\n  '));
 
   /* ---------- 업소 상세 ---------- */
@@ -53,11 +52,10 @@ module.exports = function ({ ROOT, SITE, BRAND, REGIONS, VENUES, head, header, f
   for (const v of VENUES) {
     const pre = '../', r = regionBy[v.region], url = `${SITE}/venue/${v.slug}.html`;
     const sibs = VENUES.filter(x => x.region === v.region && x !== v);
-    const page = head({ title:`${v.name}${v.hyper?' · 하이퍼퍼블릭':''} | ${r.name} 셔츠룸${v.hyper?'·하퍼':''} 위치·주대·예약 | ${BRAND}`,
-      desc:`${v.name} — ${v.catch}. ${r.name} 셔츠룸 위치, 주대, 영업시간, 예약 방법 안내.`,
+    const page = head({ image:v.img || rphoto(r, '셔츠룸'), type:'website',
       keywords:`${v.name}, ${r.name} ${v.short}, ${r.name} 셔츠룸, ${r.name} 셔츠룸 추천${v.hyper?`, ${r.name} ${v.short} 하이퍼퍼블릭, ${r.name} ${v.short} 하퍼, ${r.name} 하이퍼퍼블릭`:''}`, url, pre,
       extra: ld(crumbLd([['홈',SITE+'/'],['지역별 업소',SITE+'/area.html'],[r.name,`${SITE}/area/${r.slug}.html`],[v.name,url]]))
-           + ld({ '@context':'https://schema.org', '@type':'NightClub', name:v.name, description:v.intro, url,
+           + ld({ '@context':'https://schema.org', '@type':'NightClub', name:v.name, description:v.intro, url, telephone:v.tel, ...(v.img?{ image:encodeURI(`${SITE}/${v.img}`) }:{}),
                   address:{ '@type':'PostalAddress', addressRegion:r.full, addressCountry:'KR' } }) })
     + header(pre, 'area') + `
 <div class="vhero" style="--img:${bg(v)};background-position:${v.imgPos||'center'}"><div class="wrap">

@@ -26,14 +26,13 @@ module.exports = function (ctx) {
 
   const cta = (n) => `<div class="cta-box"><div><b>${n} 예약·상담은 지금 바로</b><p>인원·시간·예산만 말씀하시면 맞는 룸으로 안내해 드립니다.</p></div><div class="cta-2"><a class="btn-gold" href="tel:01021516813">☎ 전화문의</a><a class="kk" href="${KAKAO}" target="_blank" rel="noopener">💬 카톡문의</a></div></div>`;
 
-  function page({ r, kind, pre, url, title, desc, keywords, h1, cat, lead, sections, faq, crumbName, otherLink }) {
+  function page({ r, kind, pre, url, keywords, h1, cat, lead, sections, faq, crumbName, otherLink }) {
     const list = vIn(r), kn = kind === 'shirt' ? '셔츠룸' : '룸싸롱', og = encodeURI(`${SITE}/${rphoto(r, kn)}`);
     let i = 0; const toc = [];
     const body = sections.map(([h, html]) => { const id = 's' + (++i); toc.push([id, h]); return `<h2 id="${id}">${h}</h2>\n${html}`; }).join('\n');
-    const html = head({ title, desc, keywords, url, pre,
-      extra: `<meta property="og:image" content="${og}"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="625">`
-        + ld(crumbLd([['홈', SITE + '/'], ['지역별 업소', SITE + '/area.html'], [crumbName, url]]))
-        + ld({ '@context':'https://schema.org', '@type':'Article', image:og, headline:h1.replace(/<[^>]+>/g,''), description:desc, author:{'@type':'Organization',name:BRAND}, publisher:{'@type':'Organization',name:BRAND}, mainEntityOfPage:url, keywords })
+    const html = head({ keywords, url, pre, image:rphoto(r, kn),
+      extra: ld(crumbLd([['홈', SITE + '/'], ['지역별 업소', SITE + '/area.html'], [crumbName, url]]))
+        + ld({ '@context':'https://schema.org', '@type':'Article', image:og, headline:h1.replace(/<[^>]+>/g,''), description:ctx.seoOf(url)[1], author:{'@type':'Organization',name:BRAND}, publisher:{'@type':'Organization',name:BRAND}, mainEntityOfPage:url, keywords })
         + ld({ '@context':'https://schema.org', '@type':'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) })
         + ld({ '@context':'https://schema.org', '@type':'ItemList', name:crumbName, itemListElement: list.map((v, k) => ({ '@type':'ListItem', position:k+1, name:v.name, url:`${SITE}/venue/${v.slug}.html` })) }) })
     + header(pre, 'area') + `
@@ -72,8 +71,6 @@ module.exports = function (ctx) {
 
     /* ===== <지역> 셔츠룸 ===== */
     const s = page({ r, kind:'shirt', pre, url:`${SITE}/area/${r.slug}.html`, crumbName:`${n} 셔츠룸`,
-      title:`${n} 셔츠룸 추천 ${list.length}곳${hasH ? '·하이퍼퍼블릭' : ''} | ${n} 셔츠룸 가이드 (주대·위치·예약) | ${BRAND}`,
-      desc:`${n} 셔츠룸 ${names} 소개와 ${r.hub} 상권 분석, 주대·시스템, 첫 방문 체크리스트까지. ${n}에서 셔츠룸 찾기 전 필독 가이드.`,
       keywords:`${n} 셔츠룸, ${n}셔츠룸, ${n} 셔츠룸 추천, ${n} 셔츠룸 주대, ${n} 셔츠룸 가격${hasH ? `, ${n} 하이퍼퍼블릭, ${n} 하퍼` : ''}, ${list.map(v => v.name).join(', ')}`,
       h1:`${n} 셔츠룸 <span class="gold">완벽 가이드</span>`, cat:`AREA GUIDE · ${n} 셔츠룸`,
       lead:c.s_hook, otherLink:[`${pre}roomsalon/${r.slug}.html`, `${n} 룸싸롱 가이드`],
@@ -133,8 +130,6 @@ ${hasH ? `<table class="t"><tr><th>이런 자리라면</th><th>추천</th></tr>
 
     /* ===== <지역> 룸싸롱 ===== */
     const m = page({ r, kind:'room', pre, url:`${SITE}/roomsalon/${r.slug}.html`, crumbName:`${n} 룸싸롱`,
-      title:`${n} 룸싸롱 추천 가이드 | ${n} 룸 고르는 법·셔츠룸·하이퍼퍼블릭 비교 | ${BRAND}`,
-      desc:`${n} 룸싸롱 찾기 전 필독. ${n} 상권의 룸 문화, 룸싸롱·셔츠룸·하이퍼퍼블릭 차이, 추천 업소 ${list.length}곳(${names}), 접대·회식 팁과 비용 체크법.`,
       keywords:`${n} 룸싸롱, ${n}룸싸롱, ${n} 룸살롱, ${n} 룸 추천, ${n} 접대 장소, ${n} 회식 2차, ${n} 셔츠룸${hasH ? `, ${n} 하이퍼퍼블릭` : ''}`,
       h1:`${n} 룸싸롱 <span class="gold">고르는 법</span>`, cat:`AREA GUIDE · ${n} 룸싸롱`,
       lead:c.r_hook, otherLink:[`${pre}area/${r.slug}.html`, `${n} 셔츠룸 가이드`],
